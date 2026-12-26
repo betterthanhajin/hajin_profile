@@ -217,6 +217,24 @@
           <img src="src/assets/miniatures/carrot.webp" width="408" height="408" alt="" loading="lazy">
         </div>
         <div class="featured">
+          <article id="garment" class="feature fitting">
+            <a class="showcase" href="https://garment-cut.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Garment Cut 가상 피팅 데모 열기, 새 창">
+              <img src="src/assets/work/garment-cut.webp" width="1000" height="581" alt="점퍼 사진과 인물 사진을 합친 가상 피팅 실행 화면" loading="lazy">
+            </a>
+            <div class="project-info">
+              <p class="project-meta">2026 · Library · MIT
+                <a class="github" href="https://github.com/betterthanhajin/garment-cut" target="_blank" rel="noopener noreferrer" aria-label="Garment Cut GitHub 열기, 새 창">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              </p>
+              <h3><a href="https://garment-cut.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Garment Cut 데모 열기, 새 창">Garment Cut <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>꾸꾸꾸에서 사진 속 옷을 배경과 분리하는 기능을 독립 라이브러리로 만들었습니다. 데모에서 ‘Try on’을 누르면 사진 속 모델에게 재킷을 입혀 볼 수 있습니다.</p>
+              <p class="stack">JavaScript&nbsp;· Canvas&nbsp;2D&nbsp;· ImageData&nbsp;· Node.js</p>
+              <details class="project-note">
+                <summary>밝은 옷과 배경의 경계 찾기</summary>
+                <p>흰 바닥에 놓인 크림색 옷을 찍으면 빛이 닿는 쪽과 그늘진 쪽의 바닥색이 달라집니다. 한 가지 색을 기준으로 배경을 지우면 옷감까지 사라질 수 있습니다.</p>
+                <p>사진의 네 가장자리에서 색을 뽑아 위치에 따라 배경색이 어떻게 달라지는지 계산했습니다. 밝기와 표면 질감을 바꾼 합성 사진으로 옷의 앞판은 남고 바닥은 빠지는지 확인했습니다.</p>
+              </details>
+            </div>
+          </article>
           <article id="wavecard" class="feature">
             <a class="showcase" href="https://exchange-business-card.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Wavecard 열기, 새 창">
               <img src="src/assets/work/wavecard.webp" width="1120" height="752" alt="파란 물결무늬가 있는 예시 명함과 옆에 표시된 QR 코드" loading="lazy">
@@ -235,55 +253,21 @@
               </details>
             </div>
           </article>
-          <article id="arrow-ui" class="feature atmosphere">
-            <a class="showcase" href="https://arrow-ui.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Arrow UI 열기, 새 창">
-              <img src="src/assets/work/arrow-ui.webp" width="1120" height="752" alt="검은 화면에서 한 지점을 향해 돌아선 흰 화살표들" loading="lazy">
+          <article id="rewind" class="feature atmosphere">
+            <a class="showcase" href="https://github.com/betterthanhajin/rewind" target="_blank" rel="noopener noreferrer" aria-label="Rewind GitHub 열기, 새 창">
+              <img src="src/assets/work/rewind.webp" width="1280" height="800" alt="Rewind 사이드 패널에 고정한 배포 체크리스트와 책방 산책 등 예시 질문 세 개" loading="lazy">
             </a>
             <div class="project-info">
-              <p class="project-meta">2026 · Interactive Web
-                <a class="github" href="https://github.com/betterthanhajin/arrow-ui" target="_blank" rel="noopener noreferrer" aria-label="Arrow UI GitHub 열기, 새 창">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <p class="project-meta">2026 · Chrome Extension · 개발 중
+                <a class="github" href="https://github.com/betterthanhajin/rewind/tree/e1e5d856bca0f802e752cad2cce7cc8bd07d7380" target="_blank" rel="noopener noreferrer" aria-label="Rewind GitHub 개발 버전 코드 열기, 새 창">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               </p>
-              <h3><a href="https://arrow-ui.vercel.app/" target="_blank" rel="noopener noreferrer">Arrow UI <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-              <p>마우스나 손가락을 따라 화면 속 화살표가 일제히 돌아갑니다. 포인터에서 멀어질수록 화살표가 흐려지도록 투명도를 조절했습니다.</p>
-              <p class="stack">Next.js&nbsp;· React&nbsp;· TypeScript&nbsp;· Tailwind&nbsp;CSS</p>
+              <h3><a href="https://github.com/betterthanhajin/rewind" target="_blank" rel="noopener noreferrer">Rewind <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>Chrome 사이드 패널에 기억나는 단어를 입력하면 ChatGPT에 남긴 질문이 뜹니다. 질문을 누르면 원래 대화의 그 지점으로 돌아갑니다.</p>
+              <p class="stack">React&nbsp;· TypeScript&nbsp;· IndexedDB&nbsp;· Manifest&nbsp;V3</p>
               <details class="project-note">
-                <summary>화살표 400개가 한 점을 가리키는 원리</summary>
-                <p>포인터를 두 화살표 사이에 놓으면 두 화살표가 서로를 향해야 합니다. 포인터는 하나지만 화살표마다 회전의 기준점이 다릅니다.</p>
-                <p>각 화살표의 중심과 포인터의 좌표 차이를 atan2 함수에 넣어 각도를 구했습니다. 이 함수는 오른쪽을 0도로 보는데 원본 화살표는 위를 향해 있어 계산한 각도에 90도를 더했습니다.</p>
-              </details>
-            </div>
-          </article>
-          <article id="kkukku" class="feature shop">
-            <a class="showcase" href="https://kekku.flowerhajin.chatgpt.site/shop/" target="_blank" rel="noopener noreferrer" aria-label="꾸꾸꾸 가게 열기, 새 창">
-              <img src="src/assets/work/kkukku.png" width="390" height="844" alt="리본 선물 상자가 걸린 꾸꾸꾸 3D 가게" loading="lazy">
-            </a>
-            <div class="project-info">
-              <p class="project-meta">2026 · 3D Web</p>
-              <h3><a href="https://kekku.flowerhajin.chatgpt.site/shop/" target="_blank" rel="noopener noreferrer">꾸꾸꾸 <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-              <p>케이크에 크림을 짜고, 라테에 그림을 그리고, 인형에 옷을 입혀요. 여섯 방에서 꾸민 작품을 진열장에 모을 수 있습니다.</p>
-              <p class="stack">JavaScript&nbsp;· Three.js&nbsp;· WebGL&nbsp;· Canvas&nbsp;2D</p>
-              <details class="project-note">
-                <summary>3D 가게의 여섯 방을 그리는 시점</summary>
-                <p>가게에 들어서면 가장 먼저 건물 외관이 보입니다. 이때 여섯 방을 미리 만들면 아직 보이지 않는 소품까지 준비해야 합니다.</p>
-                <p>각 방은 문을 처음 열 때 만들고 다시 들어오면 그대로 씁니다. 재질과 그림자 설정이 같은 불투명한 소품은 하나로 합쳐 GPU가 한 번에 그리도록 했습니다.</p>
-              </details>
-            </div>
-          </article>
-          <article id="garment" class="feature fitting">
-            <a class="showcase" href="https://garment-cut.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Garment Cut 가상 피팅 데모 열기, 새 창">
-              <img src="src/assets/work/garment-cut.webp" width="1000" height="581" alt="점퍼 사진과 인물 사진을 합친 가상 피팅 실행 화면" loading="lazy">
-            </a>
-            <div class="project-info">
-              <p class="project-meta">2026 · Library · MIT
-                <a class="github" href="https://github.com/betterthanhajin/garment-cut" target="_blank" rel="noopener noreferrer" aria-label="Garment Cut GitHub 열기, 새 창">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-              </p>
-              <h3><a href="https://garment-cut.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Garment Cut 데모 열기, 새 창">Garment Cut <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-              <p>꾸꾸꾸에서 사진 속 옷을 배경과 분리하는 기능을 독립 라이브러리로 만들었습니다. 데모에서 ‘Try on’을 누르면 사진 속 모델에게 재킷을 입혀 볼 수 있습니다.</p>
-              <p class="stack">JavaScript&nbsp;· Canvas&nbsp;2D&nbsp;· ImageData&nbsp;· Node.js</p>
-              <details class="project-note">
-                <summary>밝은 옷과 배경의 경계 찾기</summary>
-                <p>흰 바닥에 놓인 크림색 옷을 찍으면 빛이 닿는 쪽과 그늘진 쪽의 바닥색이 달라집니다. 한 가지 색을 기준으로 배경을 지우면 옷감까지 사라질 수 있습니다.</p>
-                <p>사진의 네 가장자리에서 색을 뽑아 위치에 따라 배경색이 어떻게 달라지는지 계산했습니다. 밝기와 표면 질감을 바꾼 합성 사진으로 옷의 앞판은 남고 바닥은 빠지는지 확인했습니다.</p>
+                <summary>이전 대화의 질문이 섞인 이유</summary>
+                <p>ChatGPT에서 대화를 바꿔도 이전 대화가 화면 뒤에 숨어 있었습니다. 페이지 전체에서 질문을 찾다 보니 이전 질문까지 새 대화에 저장됐습니다.</p>
+                <p>숨은 대화는 건너뛰고 두 대화가 동시에 보일 때는 저장을 미뤘습니다. 대화 전환과 저장 동의 시점을 달리한 테스트 4건 중 수정 전에는 3건에서 질문이 섞였고 수정 후에는 한 건도 섞이지 않았습니다.</p>
               </details>
             </div>
           </article>
@@ -305,6 +289,22 @@
               </details>
             </div>
           </article>
+          <article id="kkukku" class="feature shop">
+            <a class="showcase" href="https://kekku.flowerhajin.chatgpt.site/shop/" target="_blank" rel="noopener noreferrer" aria-label="꾸꾸꾸 가게 열기, 새 창">
+              <img src="src/assets/work/kkukku.png" width="390" height="844" alt="리본 선물 상자가 걸린 꾸꾸꾸 3D 가게" loading="lazy">
+            </a>
+            <div class="project-info">
+              <p class="project-meta">2026 · 3D Web</p>
+              <h3><a href="https://kekku.flowerhajin.chatgpt.site/shop/" target="_blank" rel="noopener noreferrer">꾸꾸꾸 <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>케이크에 크림을 짜고, 라테에 그림을 그리고, 인형에 옷을 입혀요. 여섯 방에서 꾸민 작품을 진열장에 모을 수 있습니다.</p>
+              <p class="stack">JavaScript&nbsp;· Three.js&nbsp;· WebGL&nbsp;· Canvas&nbsp;2D</p>
+              <details class="project-note">
+                <summary>3D 가게의 여섯 방을 그리는 시점</summary>
+                <p>가게에 들어서면 가장 먼저 건물 외관이 보입니다. 이때 여섯 방을 미리 만들면 아직 보이지 않는 소품까지 준비해야 합니다.</p>
+                <p>각 방은 문을 처음 열 때 만들고 다시 들어오면 그대로 씁니다. 재질과 그림자 설정이 같은 불투명한 소품은 하나로 합쳐 GPU가 한 번에 그리도록 했습니다.</p>
+              </details>
+            </div>
+          </article>
           <article id="buddy" class="feature pet">
             <a class="showcase" href="https://dear-buddy-two.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Dear Buddy 열기, 새 창">
               <img src="src/assets/work/dear-buddy.png" width="390" height="844" alt="물개와 토끼, 펭귄 중 친구를 고르는 디지털 장난감" loading="lazy">
@@ -323,21 +323,21 @@
               </details>
             </div>
           </article>
-          <article id="rewind" class="feature atmosphere">
-            <a class="showcase" href="https://github.com/betterthanhajin/rewind" target="_blank" rel="noopener noreferrer" aria-label="Rewind GitHub 열기, 새 창">
-              <img src="src/assets/work/rewind.webp" width="1280" height="800" alt="Rewind 사이드 패널에 고정한 배포 체크리스트와 책방 산책 등 예시 질문 세 개" loading="lazy">
+          <article id="arrow-ui" class="feature atmosphere">
+            <a class="showcase" href="https://arrow-ui.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Arrow UI 열기, 새 창">
+              <img src="src/assets/work/arrow-ui.webp" width="1120" height="752" alt="검은 화면에서 한 지점을 향해 돌아선 흰 화살표들" loading="lazy">
             </a>
             <div class="project-info">
-              <p class="project-meta">2026 · Chrome Extension · 개발 중
-                <a class="github" href="https://github.com/betterthanhajin/rewind/tree/e1e5d856bca0f802e752cad2cce7cc8bd07d7380" target="_blank" rel="noopener noreferrer" aria-label="Rewind GitHub 개발 버전 코드 열기, 새 창">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <p class="project-meta">2026 · Interactive Web
+                <a class="github" href="https://github.com/betterthanhajin/arrow-ui" target="_blank" rel="noopener noreferrer" aria-label="Arrow UI GitHub 열기, 새 창">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               </p>
-              <h3><a href="https://github.com/betterthanhajin/rewind" target="_blank" rel="noopener noreferrer">Rewind <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-              <p>Chrome 사이드 패널에 기억나는 단어를 입력하면 ChatGPT에 남긴 질문이 뜹니다. 질문을 누르면 원래 대화의 그 지점으로 돌아갑니다.</p>
-              <p class="stack">React&nbsp;· TypeScript&nbsp;· IndexedDB&nbsp;· Manifest&nbsp;V3</p>
+              <h3><a href="https://arrow-ui.vercel.app/" target="_blank" rel="noopener noreferrer">Arrow UI <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>마우스나 손가락을 따라 화면 속 화살표가 일제히 돌아갑니다. 포인터에서 멀어질수록 화살표가 흐려지도록 투명도를 조절했습니다.</p>
+              <p class="stack">Next.js&nbsp;· React&nbsp;· TypeScript&nbsp;· Tailwind&nbsp;CSS</p>
               <details class="project-note">
-                <summary>이전 대화의 질문이 섞인 이유</summary>
-                <p>ChatGPT에서 대화를 바꿔도 이전 대화가 화면 뒤에 숨어 있었습니다. 페이지 전체에서 질문을 찾다 보니 이전 질문까지 새 대화에 저장됐습니다.</p>
-                <p>숨은 대화는 건너뛰고 두 대화가 동시에 보일 때는 저장을 미뤘습니다. 대화 전환과 저장 동의 시점을 달리한 테스트 4건 중 수정 전에는 3건에서 질문이 섞였고 수정 후에는 한 건도 섞이지 않았습니다.</p>
+                <summary>화살표 400개가 한 점을 가리키는 원리</summary>
+                <p>포인터를 두 화살표 사이에 놓으면 두 화살표가 서로를 향해야 합니다. 포인터는 하나지만 화살표마다 회전의 기준점이 다릅니다.</p>
+                <p>각 화살표의 중심과 포인터의 좌표 차이를 atan2 함수에 넣어 각도를 구했습니다. 이 함수는 오른쪽을 0도로 보는데 원본 화살표는 위를 향해 있어 계산한 각도에 90도를 더했습니다.</p>
               </details>
             </div>
           </article>
