@@ -11,8 +11,6 @@
 }
 .blossoms i:nth-child(3n+1) { filter: hue-rotate(143deg) saturate(2.1) }
 .blossoms i:nth-child(3n) { filter: hue-rotate(85deg) saturate(1.55) }
-#menu a:nth-child(5) { margin: 0; padding: 0; border: 0; min-height: 46px; color: inherit }
-#menu a:nth-child(6) { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--ink) }
 .bio {
   font: 525 clamp(18px, 2vw, 26px)/1.65 var(--sans);
   max-width: 855px;
@@ -60,7 +58,7 @@
 .career-index { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px }
 .career-index strong { color: var(--purple); display: inline-block; margin-left: .28em }
 .career-index button { color: #613f9c; font-weight: 640; min-height: 44px; text-decoration: underline; text-underline-offset: 4px }
-.jobs details, .feature, .first { scroll-margin-top: 32px }
+.jobs details, .feature { scroll-margin-top: 32px }
 .jobs summary { display: grid; grid-template-columns: auto 1fr auto auto; column-gap: 22px; row-gap: 4px; align-items: center; padding-block: 29px }
 .jobs summary::before { grid-column: 1; margin-right: 0 }
 .jobs summary::after { grid-column: 4 }
@@ -135,15 +133,6 @@
 .more-work span:first-child { font: 680 24px/1 var(--head); letter-spacing: -.04em }
 .more-work span:nth-child(2) { color: var(--sub); font-size: 16px }
 .more-work svg { margin-left: auto; flex-shrink: 0 }
-.first { margin-top: 84px }
-.first > h3 { font: 680 clamp(30px, 3.3vw, 44px)/1.2 var(--head); letter-spacing: -.045em; margin-bottom: 25px }
-.first > h3 span { color: var(--purple); margin-left: 4px }
-.first-archive { margin: 44px 0 0 }
-.first-archive > summary { font-size: 20px; letter-spacing: -.04em }
-.first-archive .road { padding: 0; margin: 24px 0 34px; list-style: none; display: flex }
-.first-archive .tech { list-style: none; padding: 0; margin: 24px 0 48px; display: flex }
-.first-archive .tech li { font-size: 17px; padding: 7px 14px; color: var(--ink); background: #f0eafa; box-shadow: none }
-.first-archive details summary { font-size: 18px }
 .milestones { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(30px, 7vw, 100px) }
 .milestones dl { margin: 0 }
 .milestones dt { font: 670 23px/1.4 var(--sans); letter-spacing: -.05em; color: var(--purple); margin-bottom: 20px }
@@ -206,10 +195,6 @@
   .more-work span:first-child { font-size: 22px }
   .more-work span:nth-child(2) { grid-column: 1/-1; grid-row: 2; font-size: 15px }
   .more-work svg { grid-column: 2; grid-row: 1 }
-  .first { margin-top: 52px }
-  .first-archive > summary { font-size: 17px }
-  .first-archive .tech { gap: 8px }
-  .first-archive .tech li { font-size: 15px }
   .milestones { grid-template-columns: 100%; gap: 28px }
   .milestones dt { font-size: 19px; margin-bottom: 13px }
   .milestones dd { padding: 15px 0; gap: 3px 12px }
@@ -228,5 +213,4 @@
   .skill-screen a { font-size: 12px }
   .skill-screen p { min-height: 4.8em }
   .impact > div { font-size: 13px }
-  .first-archive > summary { font-size: 15px }
 }

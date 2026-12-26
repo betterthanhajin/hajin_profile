@@ -10,16 +10,13 @@
   <link rel="preload" href="src/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="src/portfolio.css">
   <link rel="stylesheet" href="src/journey.css">
-  <link rel="stylesheet" href="src/play.css">
   <script src="src/portfolio.js" defer></script>
-  <script src="src/carrot.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#intro">본문으로 건너뛰기</a>
   <svg class="symbols" aria-hidden="true" width="0" height="0">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
-    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
 
   <header class="masthead" id="top">
@@ -34,10 +31,7 @@
       <nav id="menu" class="menu" aria-label="전체 메뉴" hidden>
         <a href="#top">Lee Ha Jin</a><a href="#skills">My Skills</a>
         <a href="#career">Career</a><a href="#projects">Projects</a>
-        <a href="#education">Education</a><a href="#first-work">2022 · 당근게임</a>
-        <a href="src/learn.html">Today I Learned</a>
-        <a href="src/board.html">Comment</a>
-        <a href="src/testingcode.html">Testing Code</a>
+        <a href="#education">Education</a>
       </nav>
     </div>
   </header>
@@ -223,6 +217,26 @@
           <img src="src/assets/miniatures/carrot.webp" width="408" height="408" alt="" loading="lazy">
         </div>
         <div class="featured">
+          <article id="wavecard" class="feature">
+            <a class="showcase" href="https://exchange-business-card.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Wavecard 열기, 새 창">
+              <img src="src/assets/work/wavecard.webp" width="1120" height="752" alt="파란 물결무늬가 있는 예시 명함과 옆에 표시된 QR 코드" loading="lazy">
+            </a>
+            <div class="project-info">
+              <p class="project-meta">2026 · Web Audio API</p>
+              <h3><a href="https://exchange-business-card.vercel.app/" target="_blank" rel="noopener noreferrer">Wavecard <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>휴대폰에서 명함을 만들고 QR 코드나 초음파로 주고받습니다. 받은 명함은 폴더별로 정리하고 자주 찾는 명함에는 별표를 답니다.</p>
+            </div>
+          </article>
+          <article id="arrow-ui" class="feature atmosphere">
+            <a class="showcase" href="https://arrow-ui.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Arrow UI 열기, 새 창">
+              <img src="src/assets/work/arrow-ui.webp" width="1120" height="752" alt="검은 화면에서 한 지점을 향해 돌아선 흰 화살표들" loading="lazy">
+            </a>
+            <div class="project-info">
+              <p class="project-meta">2026 · React</p>
+              <h3><a href="https://arrow-ui.vercel.app/" target="_blank" rel="noopener noreferrer">Arrow UI <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p>마우스나 손가락을 따라 화면 속 화살표가 일제히 돌아갑니다. 포인터에서 멀어질수록 화살표가 흐려지도록 투명도를 조절했습니다.</p>
+            </div>
+          </article>
           <article id="kkukku" class="feature shop">
             <a class="showcase" href="https://kekku.flowerhajin.chatgpt.site/shop/" target="_blank" rel="noopener noreferrer" aria-label="꾸꾸꾸 가게 열기, 새 창">
               <img src="src/assets/work/kkukku.png" width="390" height="844" alt="리본 선물 상자가 걸린 꾸꾸꾸 3D 가게" loading="lazy">
@@ -268,81 +282,6 @@
           <span>Rewind</span> <span>2026 · ChatGPT 대화에서 이전 질문을 찾아 이동하는 브라우저 확장 프로그램</span>
           <svg aria-hidden="true"><use href="#arrow"/></svg>
         </a>
-        <div id="first-work" class="first">
-          <h3 lang="en">2022 <span>First Projects</span></h3>
-        <div class="work">
-          <article>
-            <a class="enlarge" href="src/image/carr.png" aria-label="당근게임 화면 크게 보기">
-              <img src="src/image/carr.png" width="874" height="521" alt="당근게임" loading="lazy">
-              <svg aria-hidden="true"><use href="#arrow"/></svg>
-            </a>
-            <div class="carrot-title"><h3>당근게임</h3><button type="button" id="play" aria-haspopup="dialog" hidden>직접 해보기</button></div>
-            <p>HTML/CSS/JAVASCRIPT <span>소요기간:3주</span></p>
-          </article>
-          <article>
-            <a class="enlarge" href="src/image/main.PNG" aria-label="포트폴리오사이트 화면 크게 보기">
-              <img src="src/image/main.PNG" width="1901" height="932" alt="포트폴리오사이트" loading="lazy">
-              <svg aria-hidden="true"><use href="#arrow"/></svg>
-            </a>
-            <h3>포트폴리오사이트</h3>
-            <p>HTML/CSS/JAVASCRIPT <span>소요기간:2주</span></p>
-          </article>
-        </div>
-
-          <details class="first-archive">
-            <summary>2022년의 기술과 경력 기록</summary>
-        <ol class="road" aria-label="학습 순서">
-          <li>인터넷</li><li>HTML</li><li>CSS</li><li>JAVASCRIPT</li><li>GITHUB</li><li>NPM</li><li>VUEJS</li>
-        </ol>
-        <ul class="tech" aria-label="사용 기술">
-          <li>Java</li><li>Javascript</li><li>Vue JS</li><li>Spring boot</li><li>Spring MVC</li>
-          <li>BootStrap</li><li>vuetify</li><li>SQL</li><li>GIT HUB</li><li>VSCODE</li><li>CS</li>
-        </ul>
-
-        <div class="history" id="original-roles">
-          <details>
-            <summary>스마트공방 MES</summary>
-            <ul>
-              <li>Vue(Vuerify / Vue-good-table)를 이용하여 웹페이지구현</li>
-              <li>Vue를 이용해서 데이터바인딩 및 출력</li>
-              <li>Springboot를 이용해서 서버 데이터 가공 및 기능구현 출력</li>
-              <li>JPA Buddy를 이용해서 Postgresql과 연동하여 DB작업</li>
-            </ul>
-          </details>
-          <details>
-            <summary>후지츠 웹사이트개발</summary>
-            <ul>
-              <li>후지츠 웹 서비스</li>
-              <li>PHP를 이용한 파일다운로드기능</li>
-              <li>PHP를 이용한 게시판 수정/삭제/추가기능 ,</li>
-              <li>JAVASCRIPT를 이용한 게시판 수정/삭제/추가기능</li>
-              <li>PHP JAVASCRIPT를 이용한 데이터전송</li>
-              <li>HTML CSS를 이용한 웹 페이지 작성</li>
-            </ul>
-          </details>
-          <details>
-            <summary>자사 홈페이지 리뉴얼</summary>
-            <ul>
-              <li>2021.03~2021.04(2개월)</li>
-              <li>자사 홈페이지 리뉴얼 작업</li>
-              <li>디자인 설계</li>
-              <li>HTML CSS를 이용해 페이지 구현</li>
-              <li>JAVASCRIPT를 이용해 페이지 동작성 구현</li>
-            </ul>
-          </details>
-          <details>
-            <summary>아자일프로젝트</summary>
-            <ul>
-              <li>아자일프로젝트(일본NTT사 파견)</li>
-              <li>메뉴얼작성 기존소스분석</li>
-              <li>C#을 이용해서 CSV파일 포맷에 맞게 출력</li>
-              <li>C#을 간단한 웹서비스 구현</li>
-            </ul>
-          </details>
-        </div>
-
-          </details>
-        </div>
       </div>
     </section>
 
@@ -369,53 +308,18 @@
     </section>
   </main>
 
-  <dialog class="garden" id="garden" aria-labelledby="game-title" aria-describedby="game-rule">
-    <div class="game-body">
-      <div class="dialog-head">
-        <h2 id="game-title">당근게임</h2>
-        <form method="dialog"><button class="circle" aria-label="게임 닫기"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
-      </div>
-      <p id="game-rule">무당벌레를 피해서 당근 10개를 뽑아주세요.</p>
-      <div class="tally"><span id="score">0 / 10</span><span id="clock">15초</span></div>
-      <div class="patch">
-        <div class="field" role="group" aria-label="당근밭"></div>
-        <div class="curtain">
-          <img src="src/assets/miniatures/carrot.webp" width="408" height="408" alt="" loading="lazy">
-          <p id="round-result" role="status">당근을 찾아볼까요?</p>
-          <button class="cta start" type="button">15초 도전</button>
-          <button class="practice" type="button">시간 제한 없이</button>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
   <footer class="end" id="archive">
     <div class="wrap ending">
       <img src="src/assets/miniatures/plant.webp" width="408" height="408" alt="" loading="lazy">
-      <nav aria-label="기록과 링크">
-        <a href="src/learn.html">Today I Learned <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="src/board.html">Comment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="src/testingcode.html">Testing Code <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <nav aria-label="주요 섹션">
+        <a href="#skills">My Skills</a>
+        <a href="#career">Career</a>
+        <a href="#projects">Projects</a>
       </nav>
       <a class="github" href="https://github.com/betterthanhajin" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <p>LEE HA JIN <span>2026</span></p>
       <a class="back circle" href="#top" aria-label="맨 위로"><svg aria-hidden="true"><use href="#down"/></svg></a>
     </div>
   </footer>
-
-  <dialog class="viewer" aria-labelledby="work-name">
-    <div class="dialog-body">
-      <div class="dialog-head">
-        <p id="work-name" aria-live="polite"></p>
-        <form method="dialog"><button class="circle" aria-label="닫기"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
-      </div>
-      <div class="zoom-frame" tabindex="0" aria-label="확대한 프로젝트 화면"></div>
-      <div class="viewer-tools">
-        <button type="button" data-step="-1" aria-label="이전 프로젝트"><svg aria-hidden="true"><use href="#down"/></svg></button>
-        <button class="zoom" type="button" aria-pressed="false">원본 크기</button>
-        <button type="button" data-step="1" aria-label="다음 프로젝트"><svg aria-hidden="true"><use href="#down"/></svg></button>
-      </div>
-    </div>
-  </dialog>
 </body>
 </html>

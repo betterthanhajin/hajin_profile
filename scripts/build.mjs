@@ -8,14 +8,11 @@ const out = resolve(root, 'dist');
 // Only these browser resources may be served on the portfolio domain.
 const files = [
   'index.html',
-  'src/board.html', 'src/learn.html', 'src/testingcode.html',
   'src/portfolio.css', 'src/portfolio.js', 'src/journey.css',
-  'src/notebook.css', 'src/notebook.js', 'src/play.css', 'src/carrot.js',
-  'src/image/carr.png', 'src/image/main.PNG',
   'src/assets/flower.svg', 'src/assets/fonts/outfit.woff2', 'src/assets/fonts/outfit-LICENSE.txt',
-  ...['books', 'carrot', 'hajin', 'ladybug', 'laptop', 'plant', 'root']
+  ...['books', 'carrot', 'hajin', 'laptop', 'plant']
     .map(name => 'src/assets/miniatures/' + name + '.webp'),
-  ...['dear-buddy.png', 'garment-cut.webp', 'kkukku.png', 'sky.webp']
+  ...['arrow-ui.webp', 'dear-buddy.png', 'garment-cut.webp', 'kkukku.png', 'sky.webp', 'wavecard.webp']
     .map(name => 'src/assets/work/' + name),
 ];
 
