@@ -12,10 +12,9 @@ const projects = {
   garment: 'https://github.com/betterthanhajin/garment-cut',
   sky: 'https://todays-sky-sage.vercel.app/',
   buddy: 'https://dear-buddy-two.vercel.app/',
+  rewind: 'https://github.com/betterthanhajin/rewind',
 };
-const external = new Set([...Object.values(projects),
-  'https://github.com/betterthanhajin/rewind', 'https://github.com/betterthanhajin',
-]);
+const external = new Set([...Object.values(projects), 'https://github.com/betterthanhajin']);
 const read = path => readFile(resolve(root, path), 'utf8');
 const page = await read('index.html');
 const plain = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -69,8 +68,9 @@ for (const [id, url] of Object.entries(projects)) {
   });
 }
 
-test('Rewind links to its public repository', () => {
-  assert.match(section, /href="https:\/\/github\.com\/betterthanhajin\/rewind"[^>]*>\s*<span>Rewind<\/span>/);
+test('each project has just one card and no duplicate text link', () => {
+  const links = [...section.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(links.sort(), Object.values(projects).flatMap(url => [url, url]).sort());
 });
 
 test('2026 résumé keeps the five positions, measurement context and separate studies', () => {
@@ -87,6 +87,6 @@ test('2026 résumé keeps the five positions, measurement context and separate s
 
 test('only the miniature is shown, with skill keys and a reduced-motion path', async () => {
   assert.doesNotMatch(page, /원래 그림|src\/image\/hajin.png|class="swap"/);
-  for (const label of ['id="bloom"', 'id="skill-note"', 'Wavecard', 'Arrow UI', '꾸꾸꾸', 'Garment Cut', 'Dear Buddy', 'Today’s Sky']) assert.ok(page.includes(label), label);
+  for (const label of ['id="bloom"', 'id="skill-note"', 'Wavecard', 'Arrow UI', '꾸꾸꾸', 'Garment Cut', 'Dear Buddy', 'Today’s Sky', 'Rewind']) assert.ok(page.includes(label), label);
   assert.match(await read('src/portfolio.js'), /prefers-reduced-motion/);
 });

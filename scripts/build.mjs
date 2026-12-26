@@ -12,7 +12,7 @@ const files = [
   'src/assets/flower.svg', 'src/assets/fonts/outfit.woff2', 'src/assets/fonts/outfit-LICENSE.txt',
   ...['books', 'carrot', 'hajin', 'laptop', 'plant']
     .map(name => 'src/assets/miniatures/' + name + '.webp'),
-  ...['arrow-ui.webp', 'dear-buddy.png', 'garment-cut.webp', 'kkukku.png', 'sky.webp', 'wavecard.webp']
+  ...['arrow-ui.webp', 'dear-buddy.png', 'garment-cut.webp', 'kkukku.png', 'rewind.webp', 'sky.webp', 'wavecard.webp']
     .map(name => 'src/assets/work/' + name),
 ];
 
