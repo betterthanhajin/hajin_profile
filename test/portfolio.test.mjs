@@ -26,17 +26,23 @@ const sources = {
 const external = new Set([...Object.values(projects), ...Object.values(sources), 'https://github.com/betterthanhajin']);
 const read = path => readFile(resolve(root, path), 'utf8');
 const page = await read('index.html');
-const plain = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const plain = html => html.replace(/<[^>]*>/g, ' ').replaceAll('&nbsp;', ' ').replace(/\s+/g, ' ').trim();
 
 test('the introduction, keywords and current skills remain available without a script', () => {
   const text = plain(page);
   for (const name of [
-    'LEE HA JIN', '사용자의 마음으로 개발하는 프로그래머',
+    'LEE HA JIN',
     '다양성', '열정', '창의성', '커뮤니케이션능력', '호기심', '문제해결능력',
     'React', 'TypeScript', 'JavaScript', 'Spring MVC', 'SQL', 'Three.js', 'WebGL',
   ]) assert.ok(text.includes(name), name);
   assert.match(page, /<h1[ >]/);
   assert.doesNotMatch(page, /<script[^>]+src="https?:|data-view=|user-scalable=no/i);
+});
+
+test('the first screen introduces Hajin’s experience and specialties', () => {
+  const intro = plain(page.match(/<section class="intro"[\s\S]*?<\/section>/)[0]);
+  assert.match(intro, /Frontend Developer 5\+ Years/);
+  assert.match(intro, /AI 서비스를 만들고 웹 성능을 개선합니다/);
 });
 
 test('the 2022 archive and exercises stay out of the public portfolio', () => {
@@ -66,6 +72,24 @@ test('all local links exist, including exact filename case and anchors', async (
 
 const section = page.slice(page.indexOf('id="projects"'), page.indexOf('id="education"'));
 const cards = [...section.matchAll(/<article id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+test('each project shows a scoped result before the expandable technical note', () => {
+  const results = {
+    garment: /사진 2장.*서버.*PNG/,
+    wavecard: /가상 마이크.*6가지/,
+    rewind: /테스트 4건.*3건에서 0건/,
+    sky: /Chrome.*10회.*프레임/,
+    kkukku: /메시.*2,100개에서 410개/,
+    buddy: /세 친구.*키보드/,
+    'arrow-ui': /5곳.*400개/,
+  };
+  for (const [, id, card] of cards) {
+    const visible = card.split('<details')[0];
+    const outcomes = [...visible.matchAll(/<p class="outcome">([\s\S]*?)<\/p>/g)];
+    assert.equal(outcomes.length, 1, id);
+    assert.match(plain(outcomes[0][1]), results[id], id);
+  }
+});
+
 for (const [id, url] of Object.entries(projects)) {
   test(id + ' has a screenshot and title linking to the public project', () => {
     const card = cards.find(match => match[1] === id)?.[2];

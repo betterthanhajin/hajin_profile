@@ -129,6 +129,8 @@
 .project-info h3 svg { color: var(--purple) }
 .project-info p { font-size: 17px; font-weight: 470; letter-spacing: -.022em; color: var(--sub); line-height: 1.65 }
 .project-info .project-meta { color: #6b439f; font-size: 14px; font-weight: 620; letter-spacing: .035em }
+.project-info .outcome { margin-top: 10px; text-wrap: pretty }
+.outcome strong { white-space: nowrap }
 .project-info .stack { text-wrap: balance }
 .project-note { margin-top: 16px }
 .project-note summary { justify-content: space-between; min-height: 48px; text-wrap: pretty }
