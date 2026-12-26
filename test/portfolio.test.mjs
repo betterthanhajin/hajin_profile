@@ -56,10 +56,10 @@ test('all local links exist, including exact filename case and anchors', async (
 });
 
 const section = page.slice(page.indexOf('id="projects"'), page.indexOf('id="education"'));
+const cards = [...section.matchAll(/<article id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
 for (const [id, url] of Object.entries(projects)) {
   test(id + ' has a screenshot and title linking to the public project', () => {
-    const card = [...section.matchAll(/<article id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)]
-      .find(match => match[1] === id)?.[2];
+    const card = cards.find(match => match[1] === id)?.[2];
     assert.ok(card, id);
     assert.match(card, /<a [^>]*>\s*<img [^>]*alt="[^"]+"/);
     assert.match(card, /<h3><a /);
@@ -67,6 +67,21 @@ for (const [id, url] of Object.entries(projects)) {
     assert.deepEqual(links.map(m => m[1]), [url, url]);
   });
 }
+
+test('the static HTML lists each project’s technology stack', () => {
+  const keyTechnology = {
+    wavecard: 'Web Audio API', 'arrow-ui': 'Tailwind CSS', kkukku: 'Three.js',
+    garment: 'Canvas 2D', sky: 'GLSL', buddy: 'CSS Modules', rewind: 'Manifest V3',
+  };
+  assert.equal(cards.length, Object.keys(projects).length);
+  for (const [, id, card] of cards) {
+    const stack = card.match(/<p class="stack">([^<]+)<\/p>/)?.[1];
+    assert.ok(stack, id);
+    const items = stack.replaceAll('&nbsp;', ' ').split(' · ');
+    assert.ok(items.includes(keyTechnology[id]), id);
+    assert.equal(new Set(items).size, items.length, id);
+  }
+});
 
 test('each project has just one card and no duplicate text link', () => {
   const links = [...section.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
