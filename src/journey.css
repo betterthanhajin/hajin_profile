@@ -1,0 +1,232 @@
+/* The desk */
+#bloom { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 32px; background: transparent }
+.scene { z-index: 1 }
+.blossoms { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: clip }
+.blossoms i {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: url("assets/flower.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 1px #7256a422);
+}
+.blossoms i:nth-child(3n+1) { filter: hue-rotate(143deg) saturate(2.1) }
+.blossoms i:nth-child(3n) { filter: hue-rotate(85deg) saturate(1.55) }
+#menu a:nth-child(5) { margin: 0; padding: 0; border: 0; min-height: 46px; color: inherit }
+#menu a:nth-child(6) { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--ink) }
+.bio {
+  font: 525 clamp(18px, 2vw, 26px)/1.65 var(--sans);
+  max-width: 855px;
+  text-wrap: pretty;
+  letter-spacing: -.046em;
+  margin-bottom: 40px;
+}
+.bio strong { color: var(--purple); font-weight: 750 }
+.skill-screen {
+  background: #412e60;
+  color: #fffaf2;
+  border: 6px solid #ede4fa;
+  border-radius: 27px;
+  padding: clamp(18px, 3vw, 36px);
+  box-shadow: 0 5px 0 #dbcbee, inset 0 3px 5px #27134036;
+  display: grid;
+  grid-template-columns: 20% 1fr auto;
+  align-items: center;
+  gap: 20px;
+  scroll-margin-top: 32px;
+}
+.skill-screen strong { font: 620 clamp(21px, 2.4vw, 35px)/1.24 var(--head); color: #ffdb87; letter-spacing: -.04em }
+.skill-screen p { font: 510 clamp(15px, 1.35vw, 19px)/1.6 var(--sans); letter-spacing: -.03em }
+.skill-screen a { padding: 9px 0; font-size: 15px; font-weight: 600; color: #f5e6ff; text-underline-offset: 4px; text-decoration: underline }
+.skill-screen a:focus-visible { outline-color: white }
+.press-help { color: var(--sub); font-size: 15px; margin: 32px 0 20px; text-align: center }
+.keyboard { max-width: 938px }
+.keyboard li { display: flex; padding: 0; font-size: clamp(18px, 1.9vw, 25px) }
+.keyboard button {
+  padding: .72em 1.02em;
+  border-radius: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  min-height: 46px;
+  transition: color .16s, background-color .16s, transform .18s;
+}
+.keyboard li:has([aria-pressed="true"]) { box-shadow: 0 3px #523781 }
+.keyboard [aria-pressed="true"] { background: var(--purple); color: white; box-shadow: 0 3px #523781; transform: translateY(3px) }
+.keyboard button:active { transform: translateY(5px) }
+.more-tools { max-width: 920px; margin: 46px auto 0; border: 0 }
+.more-tools summary { padding: 8px 0; gap: 10px; font-size: 17px; font-weight: 580; justify-content: center; letter-spacing: -.035em; color: var(--sub) }
+.more-tools summary::before { display: none }
+.more-tools summary::after { width: 29px; height: 29px; font-size: 20px; background: #eee5ff; margin: 0 }
+.more-tools p { padding: 14px; text-align: center; color: #55426f; line-height: 1.9 }
+.career-index { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px }
+.career-index strong { color: var(--purple); display: inline-block; margin-left: .28em }
+.career-index button { color: #613f9c; font-weight: 640; min-height: 44px; text-decoration: underline; text-underline-offset: 4px }
+.jobs details, .feature, .first { scroll-margin-top: 32px }
+.jobs summary { display: grid; grid-template-columns: auto 1fr auto auto; column-gap: 22px; row-gap: 4px; align-items: center; padding-block: 29px }
+.jobs summary::before { grid-column: 1; margin-right: 0 }
+.jobs summary::after { grid-column: 4 }
+.employer { grid-column: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 5px 18px }
+.employer strong { font-weight: 680 }
+.employer small { color: var(--sub); font-size: 16px; letter-spacing: -.03em; font-weight: 500 }
+.period { grid-column: 3; color: var(--sub); font: 520 17px/1.65 var(--head); letter-spacing: -.015em; font-variant-numeric: tabular-nums }
+.period span { color: #5b3889; background: #e7dafa; padding: 4px 10px; margin-left: 6px; border-radius: 50px; font: 600 14px/1.2 var(--sans) }
+.experience {
+  max-width: 900px;
+  padding: 0 52px 36px;
+  line-height: 1.78;
+  letter-spacing: -.025em;
+  font-size: clamp(16px, 1.4vw, 18px);
+}
+.experience h3 { margin: 0 0 10px; font: 660 clamp(18px, 1.8vw, 23px)/1.45 var(--sans); letter-spacing: -.05em }
+.experience p, .experience ul, .experience dd { color: #534566; font-weight: 430 }
+.experience ul { padding: 0 0 0 18px; margin-block: 18px; font-size: inherit; gap: .52em }
+.experience .stack { font-size: .9em; color: #67459d; font-weight: 580; line-height: 1.6; margin-top: 20px; letter-spacing: .002em }
+.cases { margin: 20px 0 0 }
+.cases > div { border-top: 1px dashed #8562ad44; padding: 15px 0 }
+.cases dt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 10px; font-weight: 680; line-height: 1.6 }
+.cases dt time { font: 500 15px var(--head); color: #68557b }
+.cases dd { margin: 7px 0 0 }
+.impact { background: #ffffffc4; border-radius: 22px; margin: 22px 0; padding: 22px 26px }
+.impact figcaption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2px 9px; color: #493263; font-weight: 680; margin-bottom: 16px }
+.impact figcaption span { color: #67577b; font-size: 14px; font-weight: 490 }
+.impact > div { display: grid; align-items: center; grid-template-columns: 7em 1fr 4em; gap: 15px; font-size: .95em; margin-top: 8px }
+.impact strong { font-size: 1.2em; color: var(--purple); justify-self: end }
+.impact meter { width: 100%; min-width: 0; height: 14px; background: #eee7f5; border: 0; border-radius: 9px; overflow: hidden; appearance: none; --fill: #9c7adb }
+.impact > div:last-child meter { --fill: #eea554 }
+.impact meter::-webkit-meter-bar { height: 100%; border: 0; background: transparent }
+.impact meter::-webkit-meter-optimum-value { background: var(--fill); border-radius: 10px }
+.impact meter::-moz-meter-bar { background: var(--fill); border-radius: 10px }
+.featured { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 4.7vw, 62px) clamp(22px, 3.5vw, 46px) }
+.feature { min-width: 0 }
+.showcase {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  overflow: hidden;
+  border-radius: clamp(22px, 2.6vw, 36px);
+  aspect-ratio: 1.4;
+  background: var(--tint, #ffe4d3);
+}
+.showcase img {
+  width: 85%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 14px 30px #3d205929;
+  transition: transform .4s;
+}
+.shop .showcase, .pet .showcase { grid-template-rows: 100% }
+.shop img, .pet img {
+  width: auto;
+  height: 90%;
+  border-radius: 14px;
+  outline: 4px solid #fffcf5;
+  background: white;
+}
+.shop { --tint: #e4efff }
+.fitting { --tint: #f5dfec }
+.pet { --tint: #ffe2d9 }
+.atmosphere { --tint: #e8def7 }
+.project-info { padding: 20px 3px 0 }
+.project-info h3 { margin: 7px 0 10px; font: 700 clamp(25px, 2.5vw, 38px)/1.28 var(--head); letter-spacing: -.04em }
+.project-info h3 a { display: inline-flex; align-items: center; gap: 10px }
+.project-info h3 svg { color: var(--purple) }
+.project-info p { font-size: 17px; font-weight: 470; letter-spacing: -.022em; color: var(--sub); line-height: 1.65 }
+.project-info .project-meta { color: #6b439f; font-size: 14px; font-weight: 620; letter-spacing: .035em }
+.more-work { margin-top: 42px; display: flex; align-items: center; gap: 16px; padding: 22px 0; border-block: 1px solid var(--rule) }
+.more-work span:first-child { font: 680 24px/1 var(--head); letter-spacing: -.04em }
+.more-work span:nth-child(2) { color: var(--sub); font-size: 16px }
+.more-work svg { margin-left: auto; flex-shrink: 0 }
+.first { margin-top: 84px }
+.first > h3 { font: 680 clamp(30px, 3.3vw, 44px)/1.2 var(--head); letter-spacing: -.045em; margin-bottom: 25px }
+.first > h3 span { color: var(--purple); margin-left: 4px }
+.first-archive { margin: 44px 0 0 }
+.first-archive > summary { font-size: 20px; letter-spacing: -.04em }
+.first-archive .road { padding: 0; margin: 24px 0 34px; list-style: none; display: flex }
+.first-archive .tech { list-style: none; padding: 0; margin: 24px 0 48px; display: flex }
+.first-archive .tech li { font-size: 17px; padding: 7px 14px; color: var(--ink); background: #f0eafa; box-shadow: none }
+.first-archive details summary { font-size: 18px }
+.milestones { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(30px, 7vw, 100px) }
+.milestones dl { margin: 0 }
+.milestones dt { font: 670 23px/1.4 var(--sans); letter-spacing: -.05em; color: var(--purple); margin-bottom: 20px }
+.milestones dd { padding: 20px 0; border-top: 1px solid var(--rule); display: flex; gap: 6px 20px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin: 0 }
+.milestones strong { font: 640 clamp(17px, 1.45vw, 21px)/1.5 var(--head); letter-spacing: -.028em }
+.milestones small { display: block; color: var(--sub); font-weight: 460 }
+.milestones dd span { color: var(--sub); font-size: 16px }
+.school .chapter img { visibility: hidden; height: 1px }
+.ending .github { display: flex; align-items: center; gap: 6px; grid-column: 2; grid-row: 2; z-index: 1; justify-self: center; align-self: end; min-height: 44px; margin-bottom: -11px }
+.ending .github svg { width: 17px; height: 17px }
+.ending p { grid-row: 2 }
+@media (hover: hover) {
+  .showcase:hover img { transform: scale(1.035) }
+  .keyboard button:not([aria-pressed="true"]):hover { transform: translateY(-3px); background: #fff7 }
+  .project-info h3 a:hover, .more-work:hover, .ending .github:hover { color: var(--purple) }
+}
+@media (max-width: 960px) {
+  .jobs summary { column-gap: 14px }
+  .employer { flex-direction: column; align-items: start }
+  .experience { padding-inline: 42px }
+  .skill-screen { grid-template-columns: 23% 1fr auto; gap: 14px }
+}
+@media (max-width: 760px) {
+  .bio { font-size: 17px; margin-bottom: 24px }
+  .eyebrow { letter-spacing: .125em }
+  .skill-screen { grid-template-columns: 1fr auto; gap: 11px; border-width: 4px; padding: 14px 16px 18px; border-radius: 21px }
+  .skill-screen strong { font-size: 20px; letter-spacing: -.04em }
+  .skill-screen p { grid-row: 2; grid-column: 1/-1; min-height: 3.2em; font-size: 15px; word-break: normal }
+  .skill-screen a { font-size: 13px; padding-block: 11px; min-height: 40px }
+  .press-help { font-size: 14px; margin: 24px 0 16px }
+  .keyboard li { font-size: clamp(15px, 4.1vw, 21px) }
+  .keyboard button { padding: .7em .91em }
+  .more-tools { margin-top: 26px }
+  .more-tools summary { font-size: 15px }
+  .more-tools p { padding: 10px 2px 0; font-size: 15px }
+  .jobs summary { grid-template-columns: auto 1fr auto; padding: 20px 0; align-items: center; gap: 6px 10px }
+  .jobs summary::before { grid-row: 1; align-self: start; margin-top: 3px }
+  .jobs summary::after { grid-column: 3; grid-row: 1/3 }
+  .employer { grid-row: 1; align-items: baseline; flex-direction: row; gap: 2px 10px }
+  .employer small { font-size: 14px; letter-spacing: -.05em }
+  .period { grid-row: 2; grid-column: 2; font-size: 14px }
+  .period span { font-size: 12px }
+  .career-index { font-size: 14px; margin-bottom: 9px }
+  .career-index button { flex-shrink: 0 }
+  .experience { padding: 0 0 25px; font-size: 15.5px; line-height: 1.69 }
+  .experience h3 { font-size: 18px; margin-bottom: 12px }
+  .experience ul { padding-left: 17px; margin: 16px 0 }
+  .impact { margin: 18px 0; padding: 18px 16px }
+  .impact figcaption { font-size: 16px; margin-bottom: 12px; line-height: 1.6 }
+  .impact figcaption span { font-size: 13px }
+  .impact > div { grid-template-columns: 6.1em 1fr 3.5em; gap: 8px; font-size: 14px }
+  .impact meter { height: 10px }
+  .cases dt time { font-size: 13px }
+  .featured { grid-template-columns: minmax(0, 1fr); gap: 39px }
+  .project-info { padding-top: 16px }
+  .project-info .project-meta { font-size: 13px }
+  .project-info h3 { margin: 3px 0 6px }
+  .project-info p { font-size: 16px }
+  .more-work { display: grid; gap: 10px; grid-template-columns: 1fr auto; padding-block: 20px; margin-top: 24px }
+  .more-work span:first-child { font-size: 22px }
+  .more-work span:nth-child(2) { grid-column: 1/-1; grid-row: 2; font-size: 15px }
+  .more-work svg { grid-column: 2; grid-row: 1 }
+  .first { margin-top: 52px }
+  .first-archive > summary { font-size: 17px }
+  .first-archive .tech { gap: 8px }
+  .first-archive .tech li { font-size: 15px }
+  .milestones { grid-template-columns: 100%; gap: 28px }
+  .milestones dt { font-size: 19px; margin-bottom: 13px }
+  .milestones dd { padding: 15px 0; gap: 3px 12px }
+  .milestones dd span { font-size: 14px }
+  .ending .github { grid-column: 1; justify-self: start; grid-row: 2; margin-bottom: 0 }
+  .ending .back { grid-row: 2; grid-column: 2; align-self: center; margin-bottom: 0 }
+  .ending p { grid-row: 3; padding-top: 16px; justify-content: space-between }
+}
+@media (max-width: 360px) {
+  .keyboard li { font-size: 15px }
+  .keyboard button { padding-inline: 11px }
+  .career-index { font-size: 12px }
+  .jobs summary { column-gap: 8px }
+  .skill-screen { padding: 13px 10px; gap: 5px }
+  .skill-screen strong { font-size: 17px }
+  .skill-screen a { font-size: 12px }
+  .skill-screen p { min-height: 4.8em }
+  .impact > div { font-size: 13px }
+  .first-archive > summary { font-size: 15px }
+}

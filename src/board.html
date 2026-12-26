@@ -1,115 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2ff">
+  <title>Comment | LEE HA JIN 2022</title>
+  <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="notebook.css">
+  <script src="notebook.js" defer></script>
 </head>
-<body>
-    <table>
-        <tr>
-            <th>NO</th>
-            <th>제목</th>
-            <th>내용</th>
-        </tr>
-    </table>
-    <table>
-        <!-- <tr></tr> -->
-    </table>
-    <div style="border:0.3px solid rgb(196, 194, 194); width:60vw; margin:5vw auto;"></div>
-    <br>
-    <div style="width:60vw; margin: 0 auto;">
-        <label>제목</label><input type="text" id="title" name="title" style="height:30px; width:10vw;" onkeypress="keyEvent()" onkeyup="keyEvent()">
-        <div id="result"></div>
-        <br><label>내용</label><br><input type="text" id="desc" style="height:70px; width:20vw;"><button class="register" onclick="register()">입력</button>
+<body class="notebook" data-page="board">
+  <header class="wrap bar">
+    <a class="brand" href="../index.html"><img src="assets/flower.svg" width="34" height="34" alt="">HAJIN</a>
+    <a class="return" href="../index.html#archive">포트폴리오로</a>
+  </header>
+  <main class="wrap">
+    <div class="note-heading">
+      <div>
+        <p class="eyebrow">Portfolio <span></span> 2022</p>
+        <h1 lang="en">Comment</h1>
+      </div>
+      <img src="assets/miniatures/plant.webp" alt="" width="408" height="408">
     </div>
+    <section class="paper" aria-label="글쓰기">
+      <p class="hint" role="status">연습용 게시판이에요. 글은 이 브라우저에만 저장돼요.</p>
+      <form id="entry">
+        <label for="title">제목</label>
+        <input id="title" name="title" type="text" required maxlength="90" autocomplete="off">
+        <label for="desc">내용</label>
+        <textarea id="desc" name="desc" rows="4" required maxlength="2000"></textarea>
+        <button class="cta" type="submit" disabled>입력</button>
+      </form>
+      <noscript>자바스크립트를 켜면 글을 남길 수 있어요.</noscript>
+    </section>
+    <ol class="entries" aria-label="저장한 글"></ol>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="기록 더 보기">
+      <a href="learn.html">Today I Learned</a>
+      <a href="board.html" aria-current="page">Comment</a>
+      <a href="testingcode.html">Testing Code</a>
+    </nav>
+  </footer>
 </body>
 </html>
-<style>
- table {
-    margin:0 auto;
-    width:60vw;
-    border:1px solid black;
- }
-th {
-    border-right:1px solid black; 
-}
- tr {
-    width:100%;
-    height:40px;
- }
-
- td  {
-    border:1px solid black;
- }
-</style>
-<script type="text/javascript">
-    
-let table = document.getElementsByTagName("table");
-let index = 0;
-
-class Element{
-    constructor(){
-    
-    // alert(table[1].insertRow());
-    // alert(index+ "," +count);
-    }
-}
-
-class savesession{
-    constructor(no, title, desc){
-        this.key = ["no","title","desc"];
-        this.no = no;
-        this.title = title;
-        this.desc = desc;
-        this.value = [this.no,this.title,this.desc];
-    }    
-    // push(no,title,desc) {
-    //     let arrValue = [];
-    //     let key = ["no","title","desc"];
-    //     for(let i = 0; i < key.length; i += 1){
-    //         arrValue.push(key[0],this.no);
-    //         arrValue.push(key[1],this.title);
-    //         arrValue.push(key[2],this.desc);
-    //     }
-    //     // console.log("ASFD", arrValue);
-    // }
-}
-function keyEvent() {
-    const title = document.getElementById("title").value;
-    document.getElementById("result").innerText = title;
-    // input[0].addEventListener("keypress",() => {
-    //     alert(input);
-    // });
-}
-
-// function output() {
-//      const title = document.getElementById("title").value;
-//     document.getElementById("result").innerText = title;
-// }
-let number = 0;
-
-let session = [];
-
-function register(){
-    const title = document.getElementById("title").value;
-    const desc = document.getElementById("desc").value;
-    table = document.getElementsByTagName("table");
-    // tr = new Element();
-    // alert(index);
-    number++;
-    let tr = table[1].insertRow();
-    
-
-    //session
-    session = new savesession(number, title, desc);
-    //session.push(number, title, desc);
-    for(let i = 0; i < session.key.length; i++) {
-        let result = window.localStorage.setItem(session.key[i], session.value[i]);
-    }
-    tr.append(result); 
-    alert(result);
-    
-}
-</script>

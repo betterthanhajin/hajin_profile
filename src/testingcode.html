@@ -1,145 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>test</title>
-    <link rel="stylesheet" href="./style/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2ff">
+  <title>Testing Code | LEE HA JIN 2022</title>
+  <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="notebook.css">
+  <script src="notebook.js" defer></script>
 </head>
-
-<body>
-    <table style="margin:2% auto;">
-        <tr>
-            <td>No.</td>
-            <td>title</td>
-            <td>content</td>
-        </tr>
-    </table>
-    <table style="margin:2% auto;">
-    </table>
-    <div style="margin:3% auto; width:30vw; height:20vh;">
-        <label>title</label>
-        <input type="text" id="title" value="">
-        <label>content</label>
-        <input type="text" id="desc" style="height:50px;" value="">
-        <button onclick="register()">Enter</button>
+<body class="notebook" data-page="testingcode">
+  <header class="wrap bar">
+    <a class="brand" href="../index.html"><img src="assets/flower.svg" width="34" height="34" alt="">HAJIN</a>
+    <a class="return" href="../index.html#archive">포트폴리오로</a>
+  </header>
+  <main class="wrap">
+    <div class="note-heading">
+      <div>
+        <p class="eyebrow">Portfolio <span></span> 2022</p>
+        <h1 lang="en">Testing Code</h1>
+      </div>
+      <img src="assets/miniatures/laptop.webp" alt="" width="408" height="408">
     </div>
+    <section class="paper" aria-label="글쓰기">
+      <p class="hint" role="status">연습용 게시판이에요. 글은 이 브라우저에만 저장돼요.</p>
+      <form id="entry">
+        <label for="title">title</label>
+        <input id="title" name="title" type="text" required maxlength="90" autocomplete="off">
+        <label for="desc">content</label>
+        <textarea id="desc" name="desc" rows="4" required maxlength="2000"></textarea>
+        <button class="cta" type="submit" disabled>Enter</button>
+      </form>
+      <noscript>자바스크립트를 켜면 글을 남길 수 있어요.</noscript>
+    </section>
+    <ol class="entries" aria-label="저장한 글"></ol>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="기록 더 보기">
+      <a href="learn.html">Today I Learned</a>
+      <a href="board.html">Comment</a>
+      <a href="testingcode.html" aria-current="page">Testing Code</a>
+    </nav>
+  </footer>
 </body>
-
 </html>
-
-<script>
-
-let no = 0;
-let index = 0;
-let rowindex = 0;
-let row = null;
-let table = document.getElementsByTagName('table');
-let store = null;
-var desc = null;
-let row2 = null;
-let count = 0;
-let arr = [];
-let numbers = 0;
-let likeNumbers = 0;//좋아요개수
-let likeNumbers2 = 0;//좋아요개수
-let flag = false;
-//let a = 0;
-let b = 0;
-//let parentsIndex = 0;
-
-function register() {
-    var title = document.getElementById('title').value;
-    desc =  document.getElementById('desc').value;
-    if(row === null) {no = 0;}
-    ++no;//부모게시글의 인덱스
-    //++parentsIndex;
-    if(row2 != null) {
-            row = table[1].insertRow(numbers).innerHTML = "<td>" + no +"</td>" + "<td>" + title +"</td>"
-                                            +"<td>" + desc +"</td>"
-                                            + "<button onclick='remove("+ rowindex +")'>삭제</button>"
-                                            + "<button onclick='reply("+ no +")'>reply</button>"
-                                            + "<button onclick='like("+ no +")'>좋아요</button>";
-                                            numbers++;
-
-    }else{
-        row = table[1].insertRow(no - 1).innerHTML = "<td>" + no +"</td>" + "<td>" + title +"</td>"
-                                            +"<td>" + desc +"</td>"
-                                            + "<button onclick='remove("+ rowindex +")'>삭제</button>"
-                                            + "<button onclick='reply("+ no + ")'>reply</button>"
-                                            + "<button onclick='like("+ no +")'>좋아요</button>";
-                                            numbers++;
-
-
-    store = window.localStorage.setItem("desc", desc);
-
-    }
-
-
-};
-
-
-let item = window.localStorage.getItem("desc");
-console.log("itme", item);
-
-function remove(rowindex) {
-    //alert(rowindex);
-    let table = document.getElementsByTagName('table');
-    table[1].deleteRow(rowindex);
-    if(row2 != null) {
-       // alert();
-        for(let i = 0 ;  i < count; i++) {
-            //alert(count);
-            table[1].deleteRow(rowindex);
-        }
-    }
-};
-
-function reply() {
-    alert(no);
-    //alert(count);
-    let content = prompt();
-    if(count >= 1) {
-        alert("rwadsf");
-        row2 = table[1].insertRow(no + 1);
-        row2.innerHTML = "<tr><td></td><td></td><td></td>" + content +"</tr>" ;
-        row2.style.backgroundColor  = "yellow";
-        numbers++;
-        count++;//댓글수
-
-    } else {
-        alert("ok");
-        row2 = table[1].insertRow(no);
-        row2.innerHTML = "<tr><td></td><td></td><td></td>" + content +"</tr>" ;
-        row2.style.backgroundColor  = "yellow";
-        numbers++;
-        count++;//댓글수
-    }
-
-};
-
-
-let likeArr = [];
-let i = 0;
-
-function like(no) {
-    alert(no);
-    likeArr.push(no);
-    
-    if(no === likeArr[0]){
-        alert("ARR2asd");
-        likeNumbers++;
-        i++;
-        alert("좋아요" + "++" + likeNumbers);
-        likeArr = [];
-    }else {
-        alert("ARR");
-        likeNumbers2 = likeNumbers2 + 1;
-        // alert(likeNumbers);
-        alert("좋아요222" + "++" + likeNumbers2);
-        likeArr = [];
-    }
-};
-</script>

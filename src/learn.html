@@ -1,39 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TIL</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2ff">
+  <title>Today I Learned | LEE HA JIN 2022</title>
+  <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="notebook.css">
 </head>
-<body>
-    <section>
-        <h1>Binary Search</h1>
-        <div>
-            const array
-            = [1,1,5,124,400,599,1004,2876,8712];
-            
-            function binarySearch(array, findValue) {
-            let left = 0;
-            let right = array.length - 1;
-            let mid = Math.floor((left + right) / 2);
-            while(left < right) { if(array[mid]===findValue) { return mid; } if(array[mid] < findValue) { left=mid + 1; }else{
-                right=mid - 1; } mid=Math.floor((left + right)/ 2); } return -1; }
-        </div>
+<body class="notebook" data-page="learn">
+  <header class="wrap bar">
+    <a class="brand" href="../index.html"><img src="assets/flower.svg" width="34" height="34" alt="">HAJIN</a>
+    <a class="return" href="../index.html#archive">포트폴리오로</a>
+  </header>
+  <main class="wrap">
+    <div class="note-heading">
+      <div>
+        <p class="eyebrow">Portfolio <span></span> 2022</p>
+        <h1 lang="en">Today I Learned</h1>
+      </div>
+      <img src="assets/miniatures/books.webp" alt="" width="408" height="408">
+    </div>
+    <section class="paper">
+      <h2 lang="en">Binary Search</h2>
+      <pre tabindex="0" aria-label="2022년 이진 탐색 학습 코드"><code>const array = [1, 1, 5, 124, 400, 599, 1004, 2876, 8712];
+
+function binarySearch(array, findValue) {
+    let left = 0;
+    let right = array.length - 1;
+    let mid = Math.floor((left + right) / 2);
+    while (left &lt; right) {
+        if (array[mid] === findValue) {
+            return mid;
+        }
+        if (array[mid] &lt; findValue) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+        mid = Math.floor((left + right) / 2);
+    }
+    return -1;
+}</code></pre>
     </section>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="기록 더 보기">
+      <a href="learn.html" aria-current="page">Today I Learned</a>
+      <a href="board.html">Comment</a>
+      <a href="testingcode.html">Testing Code</a>
+    </nav>
+  </footer>
 </body>
 </html>
-<style>
-body,html {
-    padding:0;
-    margin:0;
-}    
-
-section {
-    position: absolute;
-    left:0;
-    right:0;
-    top:0;
-}
-
-</style>
