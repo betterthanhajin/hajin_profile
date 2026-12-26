@@ -141,13 +141,15 @@
 .milestones small { display: block; color: var(--sub); font-weight: 460 }
 .milestones dd span { color: var(--sub); font-size: 16px }
 .school .chapter img { visibility: hidden; height: 1px }
-.ending .github { display: flex; align-items: center; gap: 6px; grid-column: 2; grid-row: 2; z-index: 1; justify-self: center; align-self: end; min-height: 44px; margin-bottom: -11px }
-.ending .github svg { width: 17px; height: 17px }
+.github { display: flex; align-items: center; gap: 6px; min-height: 44px }
+.github svg { width: 17px; height: 17px }
+.project-meta .github { float: right; margin-top: -12px }
+.ending .github { grid-column: 2; grid-row: 2; z-index: 1; justify-self: center; align-self: end; margin-bottom: -11px }
 .ending p { grid-row: 2 }
 @media (hover: hover) {
   .showcase:hover img { transform: scale(1.035) }
   .keyboard button:not([aria-pressed="true"]):hover { transform: translateY(-3px); background: #fff7 }
-  .project-info h3 a:hover, .ending .github:hover { color: var(--purple) }
+  .project-info h3 a:hover, .github:hover { color: var(--purple) }
 }
 @media (max-width: 960px) {
   .jobs summary { column-gap: 14px }

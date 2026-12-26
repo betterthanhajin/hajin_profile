@@ -9,12 +9,13 @@ const projects = {
   wavecard: 'https://exchange-business-card.vercel.app/',
   'arrow-ui': 'https://arrow-ui.vercel.app/',
   kkukku: 'https://kekku.flowerhajin.chatgpt.site/shop/',
-  garment: 'https://github.com/betterthanhajin/garment-cut',
+  garment: 'https://garment-cut.vercel.app/',
   sky: 'https://todays-sky-sage.vercel.app/',
   buddy: 'https://dear-buddy-two.vercel.app/',
   rewind: 'https://github.com/betterthanhajin/rewind',
 };
-const external = new Set([...Object.values(projects), 'https://github.com/betterthanhajin']);
+const sources = { garment: 'https://github.com/betterthanhajin/garment-cut' };
+const external = new Set([...Object.values(projects), ...Object.values(sources), 'https://github.com/betterthanhajin']);
 const read = path => readFile(resolve(root, path), 'utf8');
 const page = await read('index.html');
 const plain = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -61,12 +62,16 @@ for (const [id, url] of Object.entries(projects)) {
   test(id + ' has a screenshot and title linking to the public project', () => {
     const card = cards.find(match => match[1] === id)?.[2];
     assert.ok(card, id);
-    assert.match(card, /<a [^>]*>\s*<img [^>]*alt="[^"]+"/);
-    assert.match(card, /<h3><a /);
-    const links = [...card.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)];
-    assert.deepEqual(links.map(m => m[1]), [url, url]);
+    assert.equal(card.match(/<a [^>]*href="([^"]+)"[^>]*>\s*<img [^>]*alt="[^"]+"/)?.[1], url);
+    assert.equal(card.match(/<h3><a [^>]*href="([^"]+)"/)?.[1], url);
   });
 }
+
+test('Garment Cut keeps a separate GitHub link and explains how to try on the sample', () => {
+  const card = cards.find(match => match[1] === 'garment')[2];
+  assert.equal(card.match(/<a [^>]*href="([^"]+)"[^>]*>GitHub\b/)?.[1], sources.garment);
+  assert.match(plain(card), /Try on/);
+});
 
 test('the static HTML lists each project’s technology stack', () => {
   const keyTechnology = {
@@ -100,7 +105,8 @@ test('each project has a distinct, initially collapsed technical note', () => {
 
 test('each project has just one card and no duplicate text link', () => {
   const links = [...section.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(links.sort(), Object.values(projects).flatMap(url => [url, url]).sort());
+  const expected = Object.values(projects).flatMap(url => [url, url]);
+  assert.deepEqual(links.sort(), [...expected, ...Object.values(sources)].sort());
 });
 
 test('2026 résumé keeps the five positions, measurement context and separate studies', () => {
