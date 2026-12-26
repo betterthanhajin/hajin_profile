@@ -51,9 +51,9 @@
 .keyboard [aria-pressed="true"] { background: var(--purple); color: white; box-shadow: 0 3px #523781; transform: translateY(3px) }
 .keyboard button:active { transform: translateY(5px) }
 .more-tools { max-width: 920px; margin: 46px auto 0; border: 0 }
-.more-tools summary { padding: 8px 0; gap: 10px; font-size: 17px; font-weight: 580; justify-content: center; letter-spacing: -.035em; color: var(--sub) }
-.more-tools summary::before { display: none }
-.more-tools summary::after { width: 29px; height: 29px; font-size: 20px; background: #eee5ff; margin: 0 }
+:is(.more-tools, .project-note) summary { padding: 8px 0; gap: 10px; font-size: 17px; font-weight: 580; justify-content: center; letter-spacing: -.035em; color: var(--sub) }
+:is(.more-tools, .project-note) summary::before { display: none }
+:is(.more-tools, .project-note) summary::after { width: 29px; height: 29px; font-size: 20px; background: #eee5ff; margin: 0 }
 .more-tools p { padding: 14px; text-align: center; color: #55426f; line-height: 1.9 }
 .career-index { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px }
 .career-index strong { color: var(--purple); display: inline-block; margin-left: .28em }
@@ -130,6 +130,9 @@
 .project-info p { font-size: 17px; font-weight: 470; letter-spacing: -.022em; color: var(--sub); line-height: 1.65 }
 .project-info .project-meta { color: #6b439f; font-size: 14px; font-weight: 620; letter-spacing: .035em }
 .project-info .stack { text-wrap: balance }
+.project-note { margin-top: 16px }
+.project-note summary { justify-content: space-between; min-height: 48px; text-wrap: pretty }
+.project-note p { margin-top: 10px }
 .milestones { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(30px, 7vw, 100px) }
 .milestones dl { margin: 0 }
 .milestones dt { font: 670 23px/1.4 var(--sans); letter-spacing: -.05em; color: var(--purple); margin-bottom: 20px }
@@ -163,7 +166,7 @@
   .keyboard li { font-size: clamp(15px, 4.1vw, 21px) }
   .keyboard button { padding: .7em .91em }
   .more-tools { margin-top: 26px }
-  .more-tools summary { font-size: 15px }
+  :is(.more-tools, .project-note) summary { font-size: 15px }
   .more-tools p { padding: 10px 2px 0; font-size: 15px }
   .jobs summary { grid-template-columns: auto 1fr auto; padding: 20px 0; align-items: center; gap: 6px 10px }
   .jobs summary::before { grid-row: 1; align-self: start; margin-top: 3px }

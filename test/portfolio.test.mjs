@@ -83,6 +83,21 @@ test('the static HTML lists each project’s technology stack', () => {
   }
 });
 
+test('each project has a distinct, initially collapsed technical note', () => {
+  const headings = new Set();
+  for (const [, id, card] of cards) {
+    const notes = [...card.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/g)];
+    assert.equal(notes.length, 1, id);
+    const [, attributes, body] = notes[0];
+    assert.doesNotMatch(attributes, /\bopen\b/, id);
+    const title = body.match(/^\s*<summary>([^<]+)<\/summary>/)?.[1].trim();
+    assert.ok(title && !headings.has(title), id);
+    headings.add(title);
+    const paragraphs = [...body.matchAll(/<p>([\s\S]*?)<\/p>/g)];
+    assert.ok(paragraphs.length >= 2 && paragraphs.every(m => plain(m[1])), id);
+  }
+});
+
 test('each project has just one card and no duplicate text link', () => {
   const links = [...section.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(links.sort(), Object.values(projects).flatMap(url => [url, url]).sort());
