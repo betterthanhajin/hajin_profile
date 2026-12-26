@@ -14,7 +14,15 @@ const projects = {
   buddy: 'https://dear-buddy-two.vercel.app/',
   rewind: 'https://github.com/betterthanhajin/rewind',
 };
-const sources = { garment: 'https://github.com/betterthanhajin/garment-cut' };
+// Sky and Rewind showcase versions that are ahead of their default branches.
+const sources = {
+  wavecard: 'https://github.com/betterthanhajin/exchange-business-card',
+  'arrow-ui': 'https://github.com/betterthanhajin/arrow-ui',
+  garment: 'https://github.com/betterthanhajin/garment-cut',
+  sky: 'https://github.com/betterthanhajin/todays-sky/tree/c0b40cb815db133f20e9cf854076fea8206f8e85',
+  buddy: 'https://github.com/betterthanhajin/dear-buddy',
+  rewind: 'https://github.com/betterthanhajin/rewind/tree/e1e5d856bca0f802e752cad2cce7cc8bd07d7380',
+};
 const external = new Set([...Object.values(projects), ...Object.values(sources), 'https://github.com/betterthanhajin']);
 const read = path => readFile(resolve(root, path), 'utf8');
 const page = await read('index.html');
@@ -67,9 +75,21 @@ for (const [id, url] of Object.entries(projects)) {
   });
 }
 
-test('Garment Cut keeps a separate GitHub link and explains how to try on the sample', () => {
+test('only projects with public code have a separate, labelled GitHub link', () => {
+  for (const [, id, card] of cards) {
+    const links = [...card.matchAll(/<a\b([^>]*class="github"[^>]*)>([\s\S]*?)<\/a>/g)];
+    assert.equal(links.length, sources[id] ? 1 : 0, id);
+    if (!sources[id]) continue;
+    const [, attrs, label] = links[0];
+    assert.equal(attrs.match(/href="([^"]+)"/)?.[1], sources[id], id);
+    assert.equal(plain(label), 'GitHub', id);
+    assert.match(attrs, /aria-label="[^"]+ GitHub[^"]*새 창"/, id);
+    assert.match(attrs, /target="_blank" rel="noopener noreferrer"/, id);
+  }
+});
+
+test('Garment Cut explains how to try on the sample', () => {
   const card = cards.find(match => match[1] === 'garment')[2];
-  assert.equal(card.match(/<a [^>]*href="([^"]+)"[^>]*>GitHub\b/)?.[1], sources.garment);
   assert.match(plain(card), /Try on/);
 });
 
