@@ -44,7 +44,7 @@ test('all local links exist, including exact filename case and anchors', async (
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(ids).size, ids.length);
     for (const [,url] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
-      if (/^https:\/\/(github\.com\/betterthanhajin(?:\/|$)|kekku\.flowerhajin\.chatgpt\.site\/shop\/|dear-buddy-two\.vercel\.app\/)/.test(url)) continue;
+      if (/^https:\/\/(github\.com\/betterthanhajin(?:\/|$)|kekku\.flowerhajin\.chatgpt\.site\/shop\/|dear-buddy-two\.vercel\.app\/|todays-sky-sage\.vercel\.app\/$)/.test(url)) continue;
       assert.doesNotMatch(url, /^(?:https?:|\/\/|javascript:)/i);
       const [file, id] = url.split('#');
       const target = file ? resolve(root, dirname(path), file) : resolve(root, path);
@@ -58,6 +58,12 @@ test('all local links exist, including exact filename case and anchors', async (
       if (id) assert.ok((await read(rel)).includes('id="' + id + '"'), path + ' -> ' + url);
     }
   }
+});
+
+test('both Today’s Sky links open the playable production site', () => {
+  const sky = page.slice(page.indexOf('<article id="sky"'), page.indexOf('<article id="buddy"'));
+  const links = [...sky.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)];
+  assert.deepEqual(links.map(m => m[1]), Array(2).fill('https://todays-sky-sage.vercel.app/'));
 });
 
 test('all three 2022 experiments remain linked and the lesson uses literal code', async () => {
