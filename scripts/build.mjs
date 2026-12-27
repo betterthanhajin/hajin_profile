@@ -12,6 +12,10 @@ const files = [
   'src/assets/flower.svg', 'src/assets/fonts/outfit.woff2', 'src/assets/fonts/outfit-LICENSE.txt',
   ...['books', 'carrot', 'hajin', 'laptop', 'plant']
     .map(name => 'src/assets/miniatures/' + name + '.webp'),
+  ...[512, 640, 768].map(width => `src/assets/miniatures/hajin-${width}.webp`),
+  ...['books', 'carrot', 'laptop'].flatMap(name =>
+    [208, 320].map(width => `src/assets/miniatures/${name}-${width}.webp`)),
+  ...[320, 640].map(width => `src/assets/work/garment-cut-${width}.webp`),
   ...['arrow-ui.webp', 'dear-buddy.png', 'garment-cut.webp', 'kkukku.png', 'rewind.webp', 'sky.webp', 'wavecard.webp']
     .map(name => 'src/assets/work/' + name),
 ];

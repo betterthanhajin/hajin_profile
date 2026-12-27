@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, relative, sep } from 'node:path';
 
@@ -54,11 +54,32 @@ test('the first screen links each measured result to the matching career evidenc
     const link = intro.match(new RegExp(`<a [^>]*href="#${id}"[^>]*>(.*?)</a>`, 's'));
     assert.ok(link, id);
     assert.equal(plain(link[1]), label);
+    const name = link[0].match(/aria-label="([^"]+)"/)?.[1];
+    assert.ok(name?.startsWith(label) && name.includes(company), name);
     const job = page.match(new RegExp(`<details [^>]*id="${id}"[^>]*>(.*?)</details>`, 's'));
     assert.ok(job && plain(job[1]).includes(company), company);
     assert.match(plain(job[1]), evidence);
   }
   assert.match(intro, /href="#projects"/);
+});
+
+test('mobile screens can load smaller images while retaining the full-resolution fallback', async () => {
+  for (const file of ['hajin', 'laptop', 'books', 'carrot', 'garment-cut']) {
+    const img = page.match(new RegExp(`<img [^>]*src="([^"]+/${file}\\.webp)"[^>]*>`));
+    assert.ok(img, file);
+    const candidates = img[0].match(/srcset="([^"]+)"/)?.[1];
+    assert.ok(candidates && /sizes="[^"]+"/.test(img[0]), file);
+    const original = await stat(resolve(root, img[1]));
+    const widths = new Map();
+    for (const candidate of candidates.split(',')) {
+      const [, path, width] = candidate.trim().match(/^(src\/assets\/[\w/-]+\.webp) (\d+)w$/);
+      assert.ok(!widths.has(width), candidate);
+      widths.set(width, path);
+      if (path !== img[1]) assert.ok((await stat(resolve(root, path))).size < original.size, path);
+    }
+    assert.ok(widths.size > 1, file);
+    assert.equal(widths.get(img[0].match(/width="(\d+)"/)[1]), img[1]);
+  }
 });
 
 test('the 2022 archive and exercises stay out of the public portfolio', () => {

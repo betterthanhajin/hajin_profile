@@ -47,6 +47,10 @@
           <span class="spark spark-small"></span>
           <div class="scene">
             <img class="miniature" src="src/assets/miniatures/hajin.webp" width="950" height="950"
+                 srcset="src/assets/miniatures/hajin-512.webp 512w, src/assets/miniatures/hajin-640.webp 640w,
+                         src/assets/miniatures/hajin-768.webp 768w, src/assets/miniatures/hajin.webp 950w"
+                 sizes="(max-width: 760px) min(100vw - 34px, 44svh, 475px),
+                        (max-width: 760px) 44svh, (max-width: 1310px) 53vw, 695px"
                  alt="노란 꽃무늬 옷을 입고 노트북 앞에서 손을 흔드는 하진 인형" fetchpriority="high">
             <button type="button" id="bloom" aria-label="인형을 눌러 꽃 피우기" hidden></button>
           </div>
@@ -56,7 +60,7 @@
         <a class="cta" href="#projects">Projects <svg aria-hidden="true"><use href="#down"/></svg></a>
         <nav class="career-links" aria-label="대표 실무 성과">
           <a href="#poul" aria-label="AI 엑셀 마스킹 시간 80% 단축(수작업 대비), 피오유엘 경력 보기"><strong>AI</strong> 엑셀 마스킹 시간 80% 단축 <svg aria-hidden="true"><use href="#down"/></svg></a>
-          <a href="#saeum" aria-label="React CJ 투자관리 로딩 5초에서 1.5초로 단축, 새움소프트 경력 보기"><strong>React</strong> CJ 투자관리 로딩 5초 → 1.5초 <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="#saeum" aria-label="React CJ 투자관리 로딩 5초 → 1.5초, 새움소프트 경력 보기"><strong>React</strong> CJ 투자관리 로딩 5초 → 1.5초 <svg aria-hidden="true"><use href="#down"/></svg></a>
         </nav>
         <ul class="traits" aria-label="소개 키워드">
           <li>다양성</li><li>열정</li><li>창의성</li><li>커뮤니케이션능력</li><li>호기심</li><li>문제해결능력</li>
@@ -68,7 +72,9 @@
       <div class="wrap">
         <div class="chapter">
           <h2 id="skills-heading"><span>01</span> My Skills</h2>
-          <img src="src/assets/miniatures/laptop.webp" width="408" height="408" alt="" loading="lazy">
+          <img src="src/assets/miniatures/laptop.webp" width="408" height="408" alt="" loading="lazy"
+               srcset="src/assets/miniatures/laptop-208.webp 208w, src/assets/miniatures/laptop-320.webp 320w, src/assets/miniatures/laptop.webp 408w"
+               sizes="auto, (max-width: 500px) 24vw, (max-width: 760px) 120px, (max-width: 1346px) 15vw, 202px">
         </div>
         <p class="bio">프론트엔드 개발자 <strong>이하진</strong>입니다. 챗봇을 만들고 관리하는 대시보드와 이미지 생성 도구를 개발했습니다. 화면이 느리면 브라우저부터 데이터베이스까지 구간별로 시간을 재고, 가장 오래 걸리는 부분부터 고칩니다.</p>
         <div class="skill-screen" id="skill-note" aria-live="polite" aria-atomic="true">
@@ -104,7 +110,9 @@
       <div class="wrap">
         <div class="chapter">
           <h2 id="career-heading"><span>02</span> Career</h2>
-          <img src="src/assets/miniatures/books.webp" width="408" height="408" alt="" loading="lazy">
+          <img src="src/assets/miniatures/books.webp" width="408" height="408" alt="" loading="lazy"
+               srcset="src/assets/miniatures/books-208.webp 208w, src/assets/miniatures/books-320.webp 320w, src/assets/miniatures/books.webp 408w"
+               sizes="auto, (max-width: 500px) 24vw, (max-width: 760px) 120px, (max-width: 1346px) 15vw, 202px">
         </div>
         <div class="career-index">
           <p>2026년 12월 기준 <strong>총 5년 5개월</strong></p>
@@ -220,12 +228,17 @@
       <div class="wrap">
         <div class="chapter">
           <h2 id="projects-heading"><span>03</span> Projects</h2>
-          <img src="src/assets/miniatures/carrot.webp" width="408" height="408" alt="" loading="lazy">
+          <img src="src/assets/miniatures/carrot.webp" width="408" height="408" alt="" loading="lazy"
+               srcset="src/assets/miniatures/carrot-208.webp 208w, src/assets/miniatures/carrot-320.webp 320w, src/assets/miniatures/carrot.webp 408w"
+               sizes="auto, (max-width: 500px) 24vw, (max-width: 760px) 120px, (max-width: 1346px) 15vw, 202px">
         </div>
         <div class="featured">
           <article id="garment" class="feature fitting">
             <a class="showcase" href="https://garment-cut.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Garment Cut 가상 피팅 데모 열기, 새 창">
-              <img src="src/assets/work/garment-cut.webp" width="1000" height="581" alt="점퍼 사진과 인물 사진을 합친 가상 피팅 실행 화면" loading="lazy">
+              <img src="src/assets/work/garment-cut.webp" width="1000" height="581" alt="점퍼 사진과 인물 사진을 합친 가상 피팅 실행 화면" loading="lazy"
+                   srcset="src/assets/work/garment-cut-320.webp 320w, src/assets/work/garment-cut-640.webp 640w, src/assets/work/garment-cut.webp 1000w"
+                   sizes="auto, (max-width: 359px) calc(85vw - 29px), (max-width: 580px) calc(85vw - 37px),
+                          (max-width: 760px) 456px, (max-width: 1310px) 37vw, 487px">
             </a>
             <div class="project-info">
               <p class="project-meta">2026 · Library · MIT

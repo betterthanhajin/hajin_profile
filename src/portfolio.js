@@ -101,9 +101,17 @@
   function reveal(hash) {
     const job = jobs.find(item => '#' + item.id === hash);
     if (job) job.open = true;
+    return job;
   }
   for (const link of [skillLink, ...document.querySelectorAll('.career-links a')]) {
-    link.addEventListener('click', () => reveal(link.hash));
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const job = reveal(link.hash);
+      if (job && event.detail === 0) {
+        // Native fragment navigation clears focus before the next frame.
+        requestAnimationFrame(() => job.querySelector('summary').focus({ preventScroll: true }));
+      }
+    });
   }
   window.addEventListener('hashchange', () => reveal(location.hash));
   reveal(location.hash);
