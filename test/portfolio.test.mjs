@@ -14,10 +14,10 @@ const projects = {
   buddy: 'https://dear-buddy-two.vercel.app/',
   rewind: 'https://github.com/betterthanhajin/rewind',
 };
-// Sky and Rewind showcase versions that are ahead of their default branches.
+// Pin showcased versions when the default branch differs from the demo or preview.
 const sources = {
   wavecard: 'https://github.com/betterthanhajin/exchange-business-card',
-  'arrow-ui': 'https://github.com/betterthanhajin/arrow-ui',
+  'arrow-ui': 'https://github.com/betterthanhajin/arrow-ui/tree/8fb5b4273e684499061ca6f00d76c4fc32fa280e',
   garment: 'https://github.com/betterthanhajin/garment-cut',
   sky: 'https://github.com/betterthanhajin/todays-sky/tree/c0b40cb815db133f20e9cf854076fea8206f8e85',
   buddy: 'https://github.com/betterthanhajin/dear-buddy',
@@ -96,7 +96,7 @@ test('each project shows a scoped result before the expandable technical note', 
     sky: /Chrome.*10회.*프레임/,
     kkukku: /메시.*2,100개에서 410개/,
     buddy: /세 친구.*키보드/,
-    'arrow-ui': /5곳.*400개/,
+    'arrow-ui': /1280×800.*5곳.*200개/,
   };
   for (const [, id, card] of cards) {
     const visible = card.split('<details')[0];
@@ -131,6 +131,14 @@ test('only projects with public code have a separate, labelled GitHub link', () 
 test('Garment Cut explains how to try on the sample', () => {
   const card = cards.find(match => match[1] === 'garment')[2];
   assert.match(plain(card), /Try on/);
+});
+
+test('Arrow UI explains the responsive grid separately from the pointer test', () => {
+  const card = cards.find(match => match[1] === 'arrow-ui')[2];
+  const note = plain(card.split('<details')[1]);
+  assert.match(note, /20열.*390×844.*800개/);
+  assert.match(note, /Chrome과 WebKit/);
+  assert.doesNotMatch(plain(card), /400개/);
 });
 
 test('the static HTML lists each project’s technology stack', () => {
