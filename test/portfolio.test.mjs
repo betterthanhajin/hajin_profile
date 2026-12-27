@@ -45,6 +45,21 @@ test('the first screen introduces Hajin’s experience and specialties', () => {
   assert.match(intro, /AI 서비스를 만들고 웹 성능을 개선합니다/);
 });
 
+test('the introduction links AI and React work to the matching career entries', () => {
+  const intro = page.match(/<section class="intro"[\s\S]*?<\/section>/)[0];
+  for (const [id, label, company] of [
+    ['poul', /AI .*챗봇.*대시보드/, '피오유엘'],
+    ['saeum', /React .*투자관리.*탭/, '새움소프트'],
+  ]) {
+    const link = intro.match(new RegExp(`<a [^>]*href="#${id}"[^>]*>(.*?)</a>`, 's'));
+    assert.ok(link, id);
+    assert.match(plain(link[1]), label);
+    const job = page.match(new RegExp(`<details [^>]*id="${id}"[^>]*>(.*?)</details>`, 's'));
+    assert.ok(job && plain(job[1]).includes(company), company);
+  }
+  assert.match(intro, /href="#projects"/);
+});
+
 test('the 2022 archive and exercises stay out of the public portfolio', () => {
   const outsideCareer = page.replace(/<section [^>]*id="career"[\s\S]*?<\/section>/, '');
   assert.doesNotMatch(outsideCareer, /2022|first-work|First Projects|original-roles|당근게임|포트폴리오사이트/);

@@ -102,7 +102,9 @@
     const job = jobs.find(item => '#' + item.id === hash);
     if (job) job.open = true;
   }
-  skillLink.addEventListener('click', () => reveal(skillLink.hash));
+  for (const link of [skillLink, ...document.querySelectorAll('.career-links a')]) {
+    link.addEventListener('click', () => reveal(link.hash));
+  }
   window.addEventListener('hashchange', () => reveal(location.hash));
   reveal(location.hash);
 })();
