@@ -128,9 +128,25 @@ test('only projects with public code have a separate, labelled GitHub link', () 
   }
 });
 
-test('Garment Cut explains how to try on the sample', () => {
+test('the AI link leads with the measured masking workflow and keeps dashboard work together', () => {
+  const job = page.match(/<details id="poul">([\s\S]*?)<\/details>/)[1];
+  const [lead, cases] = job.split('<dl class="cases">');
+  assert.match(plain(lead.match(/<h3>(.*?)<\/h3>/)[1]), /엑셀.*민감정보.*수작업 대비 80%/);
+  assert.match(plain(lead), /열을 선택.*엑셀 파일/);
+  const items = [...cases.matchAll(/<dt>(.*?)<\/dt>\s*<dd>(.*?)<\/dd>/gs)];
+  assert.equal(items.length, 9);
+  assert.match(items[0][1], /CGV AI 마스킹/);
+  assert.match(items[0][2], /로컬 LLM.*정규표현식.*5MB 이상/);
+  const dashboard = items.find(([, title]) => title.includes('라미챗 운영 대시보드'));
+  assert.match(dashboard[2], /기획.*권한.*대화.*페이지/);
+});
+
+test('Garment Cut explains the fitting demo before its origin in 꾸꾸꾸', () => {
   const card = cards.find(match => match[1] === 'garment')[2];
-  assert.match(plain(card), /Try on/);
+  const [intro, note] = card.split('<details');
+  assert.match(plain(intro), /사진.*상의.*Try on.*재킷/);
+  assert.doesNotMatch(plain(intro), /꾸꾸꾸/);
+  assert.match(plain(note), /꾸꾸꾸/);
 });
 
 test('Arrow UI explains the responsive grid separately from the pointer test', () => {
