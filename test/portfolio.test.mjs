@@ -180,6 +180,27 @@ test('2026 résumé keeps the five positions, measurement context and separate s
   assert.doesNotMatch(page, /010[-\s]?\d{4}[-\s]?\d{4}|@(?:kakao|gmail)|\.pdf|1988/i);
 });
 
+test('career summaries show outcomes and keep measurement scopes distinct', () => {
+  const job = id => page.match(new RegExp(`<details [^>]*id="${id}"[^>]*>(.*?)</details>`, 's'))[1];
+  const summary = id => plain(job(id).match(/<summary>(.*?)<\/summary>/s)[1]);
+  assert.match(summary('nara'), /HTML 전송량.*80\.9%.*로컬/);
+  const nara = job('nara');
+  const chart = nara.match(/<figure class="impact">(.*?)<\/figure>/s)[1];
+  assert.match(plain(chart), /HTML 전송량 감소율.*로컬 개선본/);
+  for (const [label, percent] of [['게시판', '80.9'], ['콘텐츠 페이지', '69.6']]) {
+    const row = chart.split('<div>').find(item => item.includes(label));
+    assert.ok(row.includes(`value="${percent}"`) && row.includes(`${percent}%`));
+  }
+  const query = plain(nara.split('</figure>')[1]);
+  assert.match(query, /4,286ms.*4,258ms.*99\.3%/);
+  assert.doesNotMatch(query, /99\.3%\s*(단축|감소|개선)/);
+  assert.match(summary('poul'), /마스킹 시간.*80% 단축/);
+  assert.match(plain(job('poul')), /수작업 대비.*80%.*5MB 이상.*3초 이내/);
+  assert.match(summary('saeum'), /로딩 시간 70% 단축/);
+  assert.match(plain(job('saeum')), /CJ 투자관리.*5초에서 1\.5초로/);
+  for (const id of ['daedan', 'enitec']) assert.doesNotMatch(plain(job(id)), /\d+%/);
+});
+
 test('only the miniature is shown, with skill keys and a reduced-motion path', async () => {
   assert.doesNotMatch(page, /원래 그림|src\/image\/hajin.png|class="swap"/);
   for (const label of ['id="bloom"', 'id="skill-note"', 'Wavecard', 'Arrow UI', '꾸꾸꾸', 'Garment Cut', 'Dear Buddy', 'Today’s Sky', 'Rewind']) assert.ok(page.includes(label), label);

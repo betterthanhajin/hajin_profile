@@ -113,20 +113,21 @@
         <div class="history jobs">
           <details open id="nara">
             <summary>
-              <span class="employer"><strong>나라원시스템</strong><small>웹개발팀 대리</small></span>
+              <span class="employer"><strong>나라원시스템</strong><small>웹개발팀 대리</small><small>HTML 전송량 최대 80.9% 감소(로컬)</small></span>
               <span class="period">2026.08 <span>재직 중</span></span>
             </summary>
             <div class="experience">
-              <h3>느린 화면의 원인을 찾고, 전송량을 줄였습니다.</h3>
-              <p>응답 시간 4,286ms 중 4,258ms가 한 조회 쿼리에서 걸렸습니다. 구간별로 시간을 재고, 행마다 반복하던 계산을 먼저 집계한 뒤 조인하도록 고쳤습니다. 윈도우 함수와 복합 인덱스도 적용했습니다.</p>
+              <h3>메뉴가 바뀔 때만 HTML을 다시 만들도록 했습니다.</h3>
+              <p>CMS에서 메뉴를 생성하는 시점을 바꾸고, 게시판과 콘텐츠 페이지가 함께 쓰는 JSP에서 중복 스크립트와 불필요한 공백을 제거했습니다.</p>
               <figure class="impact">
                 <figcaption>HTML 전송량 감소율 <span>기존 측정값과 로컬 개선본 비교</span></figcaption>
                 <div><span>게시판</span><meter value="80.9" min="0" max="100" aria-label="게시판 HTML 전송량 감소율"></meter><strong>80.9%</strong></div>
                 <div><span>콘텐츠 페이지</span><meter value="69.6" min="0" max="100" aria-label="콘텐츠 페이지 HTML 전송량 감소율"></meter><strong>69.6%</strong></div>
               </figure>
+              <h3>조회 쿼리에서 행마다 반복하던 계산을 줄였습니다.</h3>
+              <p>한 요청을 구간별로 측정해 보니 전체 응답 시간 4,286ms 중 4,258ms(99.3%)가 조회 쿼리 한 건에 걸렸습니다. 데이터를 먼저 집계한 뒤 조인하도록 쿼리를 바꾸고, 윈도우 함수와 복합 인덱스를 적용했습니다.</p>
               <ul>
-                <li>메뉴가 바뀔 때만 HTML을 만들도록 CMS를 고쳤습니다. 공통 JSP에서 불필요한 공백과 중복 스크립트도 걷어냈습니다.</li>
-                <li>Java, Spring MVC, MyBatis로 보도자료와 첨부파일을 조회하는 REST API 두 개를 만들었습니다. YouTube Data API 응답은 한 시간 동안 재사용했습니다.</li>
+                <li>보도자료와 첨부파일을 조회하는 REST API 2개를 개발했습니다. YouTube Data API 응답은 1시간 동안 캐시에 저장해 재사용했습니다.</li>
                 <li>모바일 퀵메뉴와 SNS·슬로건 관리 기능을 개발하고, 고대비 로고와 대체 텍스트, 링크 등 접근성 문제를 고쳤습니다.</li>
                 <li>개인정보 저장 방식을 개선하고, 외부 첨부파일의 형식과 크기를 검증하는 절차와 누락 파일 복구 기능을 만들었습니다.</li>
                 <li>서비스 장애가 발생하면 로그와 응답을 대조해 원인을 좁히고, 복구 뒤 실제 화면과 다운로드 동작까지 확인했습니다.</li>
@@ -136,25 +137,25 @@
           </details>
           <details id="poul">
             <summary>
-              <span class="employer"><strong>피오유엘</strong><small>IT개발 주임연구원</small></span>
+              <span class="employer"><strong>피오유엘</strong><small>IT개발 주임연구원</small><small>엑셀 마스킹 시간 80% 단축</small></span>
               <span class="period">2024.05 ~ 2025.08</span>
             </summary>
             <div class="experience">
-              <h3>챗봇을 만드는 사람과 쓰는 사람의 화면을 설계했습니다.</h3>
-              <p>운영자는 대시보드에서 챗봇을 만들고 사용량을 확인합니다. 이용자는 QR 코드를 스캔해 앱을 설치하는 과정 없이 브라우저에서 곧바로 대화를 시작합니다.</p>
+              <h3>라미챗 운영 대시보드를 기획부터 개발까지 맡았습니다.</h3>
+              <p>운영자 권한에 따라 챗봇 관리 화면을 나눴습니다. 긴 대화는 운영자가 이력을 조회할 때 필요한 페이지만 불러오도록 했습니다.</p>
               <dl class="cases">
+                <div><dt>CGV AI 마스킹 <time>2025.01 ~ 2025.03</time></dt>
+                <dd>민감정보를 찾아 가리는 과정을 자동화해 처리 시간을 수작업 대비 80% 줄였습니다. 엑셀을 CSV로 변환한 뒤 로컬 LLM과 정규표현식으로 민감정보를 찾았습니다. 5MB 이상인 파일은 나눠서 처리했습니다.</dd></div>
+                <div><dt>CGV 나이 추정 서비스 <time>2025.04 ~ 2025.05</time></dt>
+                <dd>웹캠으로 촬영한 뒤 3초 이내에 나이 추정 결과를 화면에 표시했습니다. WebRTC로 받은 영상에서 얼굴을 찾아 크기를 조정한 뒤 AI Vision 모델로 분석했습니다.</dd></div>
                 <div><dt>라미챗 운영 대시보드 <time>2024.05 ~ 2024.12</time></dt>
-                <dd>기획부터 참여해 챗봇 생성과 관리, 공지 작성, 사용량 차트, OAuth 연동과 JWT 로그인을 구현했습니다. 긴 대화는 페이지를 나눠 필요한 만큼 불러왔습니다.</dd></div>
+                <dd>챗봇 생성과 관리, 공지 작성, 사용량 차트를 구현하고 OAuth 연동과 JWT 로그인을 개발했습니다.</dd></div>
                 <div><dt>QR 코드 공유 <time>2024.11</time></dt>
-                <dd>코드를 스캔하면 해당 챗봇이 웹에서 바로 열리도록 진입 과정을 설계했습니다.</dd></div>
+                <dd>앱을 설치하지 않아도 QR 코드를 스캔하면 브라우저에서 바로 대화를 시작할 수 있게 했습니다.</dd></div>
                 <div><dt>라미 AI 챗봇 테마 <time>2025.01 ~ 2025.03</time></dt>
                 <dd>폰트, 색, 아이콘, 애니메이션을 조합할 수 있게 했습니다. 설정이 달라진 부분만 다시 그리도록 렌더링 구조를 나눴습니다.</dd></div>
-                <div><dt>CGV AI 마스킹 <time>2025.01 ~ 2025.03</time></dt>
-                <dd>엑셀 문서를 CSV로 변환하고, 로컬 LLM과 정규표현식으로 민감정보를 찾아 가리는 과정을 자동화했습니다. 큰 파일은 여러 조각으로 나눠 처리했습니다.</dd></div>
                 <div><dt>라미 아트스토어 <time>2025.03 ~ 2025.04</time></dt>
                 <dd>Flux와 Stable Diffusion을 연결해 이미지를 만드는 웹 컴포넌트를 개발했습니다. 생성 대기와 오류 상태도 화면에 표시했습니다.</dd></div>
-                <div><dt>CGV 나이 추정 서비스 <time>2025.04 ~ 2025.05</time></dt>
-                <dd>웹캠에서 이미지를 받아 얼굴 영역을 정리하고 AI Vision 모델에 연결했습니다. 분석 결과를 3초 안에 화면에 표시했습니다.</dd></div>
                 <div><dt>온디바이스 AI 기반 라미앱 <time>2025.04 ~ 2025.08</time></dt>
                 <dd>모바일 기기에서 이미지와 텍스트 모델을 실행하는 구조와 UI를 개발하고, 모델 캐싱과 리소스 최적화에 참여했습니다.</dd></div>
                 <div><dt>라미 비즈니스 웹사이트 <time>2025.06 ~ 2025.07</time></dt>
@@ -166,14 +167,15 @@
           </details>
           <details id="saeum">
             <summary>
-              <span class="employer"><strong>새움소프트</strong><small>개발 주임연구원</small></span>
+              <span class="employer"><strong>새움소프트</strong><small>개발 주임연구원</small><small>페이지 로딩 시간 70% 단축</small></span>
               <span class="period">2022.10 ~ 2023.11</span>
             </summary>
             <div class="experience">
-              <h3>탭을 오가도 데이터와 화면이 일치하도록 고쳤습니다.</h3>
-              <p>CJ 투자관리 프로젝트에서 탭마다 불러온 데이터와 선택 상태를 분리했습니다. 여러 화면이 같은 값을 바꾸면서 생기던 표시 오류는 상태를 직접 수정하지 않도록 바꿔 해결했습니다.</p>
+              <h3>CJ 투자관리 페이지의 로딩 시간을 5초에서 1.5초로 줄였습니다.</h3>
+              <p>약 1,000명이 쓰는 투자관리 시스템에서 탭을 열 때 필요한 컴포넌트만 불러오도록 했습니다. props와 key를 정리하고 React.memo를 적용해 불필요한 렌더링을 줄였습니다.</p>
               <ul>
-                <li>탭마다 컴포넌트를 필요한 시점에 불러오고, 공통 UI의 Props와 key를 정리해 불필요한 렌더링을 줄였습니다.</li>
+                <li>여러 화면에서 반복해서 쓰는 UI를 공통 컴포넌트 20개로 정리했습니다.</li>
+                <li>탭을 전환하면 다른 탭의 데이터가 보이던 오류를 해결했습니다. 탭마다 조회 결과와 선택 상태를 분리하고, 여러 화면이 같은 값을 직접 수정하지 않도록 했습니다.</li>
                 <li>본사 서비스에서 jQuery로 제어하던 화면을 React로 옮겼습니다. TypeScript를 도입해 API 응답과 UI 데이터의 타입을 구분했습니다.</li>
                 <li>모달, 선택 상자, 테이블, 페이지 이동을 공통 요소로 만들었습니다. 긴 표는 보이는 행만 그리고 슬라이더는 화면 주기에 맞춰 갱신했습니다.</li>
               </ul>
@@ -182,30 +184,30 @@
           </details>
           <details id="daedan">
             <summary>
-              <span class="employer"><strong>대단</strong><small>R&amp;D 사업부 연구원</small></span>
+              <span class="employer"><strong>대단</strong><small>R&amp;D 사업부 연구원</small><small>엑셀 분할 처리와 비동기 검증</small></span>
               <span class="period">2021.11 ~ 2022.09</span>
             </summary>
             <div class="experience">
-              <h3>스마트공방의 입고부터 출고까지 연결했습니다.</h3>
-              <p>입고·재고·출고 화면을 개발하고 Vuex와 Composition API로 상태를 한 방향으로 관리했습니다. 화면마다 달랐던 응답 형식과 오류 코드도 정리했습니다.</p>
+              <h3>엑셀 파일을 검증하는 동안에도 다른 업무를 할 수 있게 했습니다.</h3>
+              <p>Java로 엑셀 업로드와 다운로드를 개발했습니다. 파일을 나눠 읽고 필요한 데이터만 불러와 메모리 사용량을 줄였습니다. 업로드한 파일은 비동기로 검증해 화면이 멈추지 않도록 했습니다.</p>
               <ul>
-                <li>Java로 엑셀 업로드와 다운로드를 구현했습니다. 파일을 나눠 읽고 필요한 데이터만 불러와 메모리 부담을 줄였습니다.</li>
-                <li>파일 검증을 비동기로 분리해 업로드 결과를 기다리는 동안 다른 작업을 할 수 있게 했습니다.</li>
+                <li>스마트공방의 입고·재고·출고 화면을 개발하고 Vuex와 Composition API로 상태를 한 방향으로 관리했습니다.</li>
+                <li>화면마다 달랐던 API 응답 형식과 오류 코드를 통일했습니다.</li>
               </ul>
               <p class="stack">Vue · Vuex · Java · Spring Boot · PostgreSQL</p>
             </div>
           </details>
           <details id="enitec">
             <summary>
-              <span class="employer"><strong>ENITEC</strong><small>IT개발 연구원</small></span>
+              <span class="employer"><strong>ENITEC</strong><small>IT개발 연구원</small><small>반도체 공정 데이터 처리</small></span>
               <span class="period">2019.11 ~ 2021.05</span>
             </summary>
             <div class="experience">
-              <h3>시각디자인과 개발을 한 화면에서 시작했습니다.</h3>
-              <p>회사 홈페이지의 기획, 디자인, 반응형 웹 개발을 맡았습니다. 모바일과 PC에서 쓸 수 있도록 화면을 구성하고 JavaScript로 인터랙션을 만들었습니다.</p>
+              <h3>반도체 공정 측정값을 계산하는 프로그램을 개발했습니다.</h3>
+              <p>Java로 계산 로직을 설계하고 구현한 뒤 유지보수까지 맡았습니다.</p>
               <ul>
                 <li>후지츠 웹 서비스의 파일 업로드와 다운로드, 게시판, 서버 데이터 처리 기능을 구현했습니다.</li>
-                <li>Java로 반도체 공정 측정값을 계산하는 프로그램을 설계하고 유지보수했습니다.</li>
+                <li>회사 홈페이지의 기획과 디자인, 개발을 맡았습니다. 모바일과 PC에 맞춰 반응형 화면을 구성하고 JavaScript로 인터랙션을 만들었습니다.</li>
               </ul>
               <p class="stack">Java · HTML5 · CSS3 · JavaScript · PHP</p>
             </div>
