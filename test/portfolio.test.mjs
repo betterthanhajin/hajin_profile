@@ -45,17 +45,18 @@ test('the first screen introduces Hajin’s experience and specialties', () => {
   assert.match(intro, /AI 서비스를 만들고 웹 성능을 개선합니다/);
 });
 
-test('the introduction links AI and React work to the matching career entries', () => {
+test('the first screen links each measured result to the matching career evidence', () => {
   const intro = page.match(/<section class="intro"[\s\S]*?<\/section>/)[0];
-  for (const [id, label, company] of [
-    ['poul', /AI .*챗봇.*대시보드/, '피오유엘'],
-    ['saeum', /React .*투자관리.*탭/, '새움소프트'],
+  for (const [id, label, company, evidence] of [
+    ['poul', 'AI 엑셀 마스킹 시간 80% 단축', '피오유엘', /수작업 대비 80%/],
+    ['saeum', 'React CJ 투자관리 로딩 5초 → 1.5초', '새움소프트', /CJ 투자관리.*5초에서 1\.5초/],
   ]) {
     const link = intro.match(new RegExp(`<a [^>]*href="#${id}"[^>]*>(.*?)</a>`, 's'));
     assert.ok(link, id);
-    assert.match(plain(link[1]), label);
+    assert.equal(plain(link[1]), label);
     const job = page.match(new RegExp(`<details [^>]*id="${id}"[^>]*>(.*?)</details>`, 's'));
     assert.ok(job && plain(job[1]).includes(company), company);
+    assert.match(plain(job[1]), evidence);
   }
   assert.match(intro, /href="#projects"/);
 });
