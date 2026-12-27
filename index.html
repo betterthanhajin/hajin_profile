@@ -254,6 +254,7 @@
                 <p>흰 바닥에 놓인 크림색 옷을 찍으면 빛이 닿는 쪽과 그늘진 쪽의 바닥색이 달라집니다. 한 가지 색을 기준으로 배경을 지우면 옷감까지 사라질 수 있습니다.</p>
                 <p>사진의 네 가장자리에서 색을 뽑아 위치에 따라 배경색이 어떻게 달라지는지 계산했습니다. 밝은 옷의 윤곽과 그림자 처리 등을 확인하는 이미지 분석 테스트 27건을 통과했습니다.</p>
                 <p>Chrome과 WebKit에서 예시 사진으로 가상 피팅을 해 봤습니다. 사진을 고른 뒤 PNG로 저장할 때까지 서버로 보낸 요청은 없었습니다.</p>
+                <a class="github" href="https://github.com/betterthanhajin/garment-cut/blob/1c6d48e9026b6f7896b1c722329e21135a49096b/src/garment.js#L59-L76" target="_blank" rel="noopener noreferrer" aria-label="Garment Cut GitHub에서 가장자리 색상 추출 코드 보기, 새 창">GitHub에서 가장자리 색상 추출 코드 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               </details>
             </div>
           </article>
@@ -274,18 +275,19 @@
                 <p>명함 전송이 끝나도 상대방 화면에는 수신 대기 표시가 남았습니다. 가상 마이크가 첫 신호를 놓치도록 설정하자 같은 증상이 나타났습니다.</p>
                 <p>명함 데이터의 각 조각에 전송 ID와 순번을 붙이고 앞부분을 같은 ID로 한 번 더 보냈습니다. 수신기는 빠진 조각만 채워 명함을 복원했습니다.</p>
                 <p>초음파 전송 5건과 사람이 들을 수 있는 소리로 보낸 1건을 확인했습니다. 첫 신호를 놓친 경우와 잡음이 섞인 경우도 포함했습니다.</p>
+                <a class="github" href="https://github.com/betterthanhajin/exchange-business-card/blob/f18466389606e96ee33314544f75f2a87cdf94fa/tests/audio-loopback.test.ts#L149-L156" target="_blank" rel="noopener noreferrer" aria-label="Wavecard GitHub에서 가상 마이크 테스트 보기, 새 창">GitHub에서 가상 마이크 테스트 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               </details>
             </div>
           </article>
           <article id="rewind" class="feature atmosphere">
-            <a class="showcase" href="https://github.com/betterthanhajin/rewind" target="_blank" rel="noopener noreferrer" aria-label="Rewind GitHub 열기, 새 창">
+            <a class="showcase" href="https://github.com/betterthanhajin/rewind/tree/e1e5d856bca0f802e752cad2cce7cc8bd07d7380#readme" target="_blank" rel="noopener noreferrer" aria-label="Rewind 소개와 설치 방법 열기, 새 창">
               <img src="src/assets/work/rewind.webp" width="1280" height="800" alt="Rewind 사이드 패널에 고정한 배포 체크리스트와 책방 산책 등 예시 질문 세 개" loading="lazy">
             </a>
             <div class="project-info">
-              <p class="project-meta">2026 · Chrome Extension · 개발 중
-                <a class="github" href="https://github.com/betterthanhajin/rewind/tree/e1e5d856bca0f802e752cad2cce7cc8bd07d7380" target="_blank" rel="noopener noreferrer" aria-label="Rewind GitHub 개발 버전 코드 열기, 새 창">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <p class="project-meta">2026 · Chrome 확장 · 개발 중
+                <a class="github" href="https://github.com/betterthanhajin/rewind/tree/e1e5d856bca0f802e752cad2cce7cc8bd07d7380" target="_blank" rel="noopener noreferrer" aria-label="Rewind GitHub 개발 버전 코드 열기, 새 창">개발 버전 코드 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               </p>
-              <h3><a href="https://github.com/betterthanhajin/rewind" target="_blank" rel="noopener noreferrer">Rewind <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <h3><a href="https://github.com/betterthanhajin/rewind/tree/e1e5d856bca0f802e752cad2cce7cc8bd07d7380#readme" target="_blank" rel="noopener noreferrer" aria-label="Rewind 소개와 설치 방법 열기, 새 창">Rewind <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
               <p>ChatGPT에서 예전에 한 질문을 찾는 Chrome 확장 프로그램입니다. 사이드 패널에서 기억나는 단어를 검색하고 질문을 누르면 원래 대화의 그 지점으로 돌아갑니다.</p>
               <p class="outcome">대화 전환 테스트 4건에서 이전 질문이 섞인 경우가 <strong>3건에서 0건</strong>으로 줄었습니다.</p>
               <p class="stack">React&nbsp;· TypeScript&nbsp;· IndexedDB&nbsp;· Manifest&nbsp;V3</p>
@@ -293,6 +295,7 @@
                 <summary>이전 대화의 질문이 섞인 이유</summary>
                 <p>ChatGPT에서 대화를 바꿔도 이전 대화가 화면 뒤에 숨어 있었습니다. 페이지 전체에서 질문을 찾다 보니 이전 질문까지 새 대화에 저장됐습니다.</p>
                 <p>숨은 대화는 건너뛰고 두 대화가 동시에 보일 때는 저장을 미뤘습니다. 대화를 바꾸는 시점과 저장에 동의하는 시점을 달리해 0.12.1과 0.12.2에서 같은 예시 질문으로 비교했습니다.</p>
+                <a class="github" href="https://github.com/betterthanhajin/rewind/blob/e1e5d856bca0f802e752cad2cce7cc8bd07d7380/tests/thread-navigation.mjs#L55-L82" target="_blank" rel="noopener noreferrer" aria-label="Rewind GitHub에서 숨은 대화 제외 테스트 보기, 새 창">GitHub에서 숨은 대화 제외 테스트 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               </details>
             </div>
           </article>
@@ -313,6 +316,7 @@
                 <p>휴대폰을 가로로 돌리면 하늘을 그리는 캔버스도 넓어집니다. 캔버스 크기를 먼저 바꾸면 WebGL이 그려 둔 하늘이 지워져 다음 프레임까지 화면이 빌 수 있습니다.</p>
                 <p>화면 크기가 바뀌면 새 너비와 높이만 기록합니다. 실제로 캔버스 크기를 바꾸는 작업은 다음 프레임을 그리기 직전으로 옮겼습니다.</p>
                 <p>Chrome에서 동작 줄이기를 켜고 화면 크기를 390×844와 844×390으로 번갈아 설정했습니다. 캔버스 크기를 바꿀 때와 WebGL로 하늘을 그릴 때의 프레임 번호를 비교했습니다.</p>
+                <a class="github" href="https://github.com/betterthanhajin/todays-sky/blob/c0b40cb815db133f20e9cf854076fea8206f8e85/components/SkyShader.tsx#L82-L91" target="_blank" rel="noopener noreferrer" aria-label="Today’s Sky GitHub에서 캔버스 크기 조정 코드 보기, 새 창">GitHub에서 캔버스 크기 조정 코드 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               </details>
             </div>
           </article>
@@ -351,6 +355,7 @@
                 <p>‘이 친구와 시작하기’를 누르면 선택창과 함께 버튼도 사라집니다. 키보드로 조작하는 사람은 다음에 누를 버튼을 다시 찾아야 했습니다.</p>
                 <p>선택창을 열면 현재 고른 친구에 초점을 두고 Tab 키로 창 안에서만 이동하게 했습니다. 선택을 마치면 다음 화면을 그릴 때 돌봄 메뉴 버튼으로 초점을 옮겼습니다.</p>
                 <p>Chrome과 WebKit에서 물개, 토끼, 펭귄을 각각 키보드로 선택하고 시작 버튼을 누른 직후 메뉴 버튼에 초점이 있는지 확인했습니다.</p>
+                <a class="github" href="https://github.com/betterthanhajin/dear-buddy/blob/fec0f829a50854008d4ef85668a3ea33eba0d2f5/components/TamagotchiDevice.tsx#L168" target="_blank" rel="noopener noreferrer" aria-label="Dear Buddy GitHub에서 키보드 초점 이동 코드 보기, 새 창">GitHub에서 키보드 초점 이동 코드 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               </details>
             </div>
           </article>
@@ -371,6 +376,7 @@
                 <p>기본 설정은 20열입니다. 한 칸의 너비를 기준으로 화면에 들어갈 행 수를 계산합니다. 1280×800 화면에서는 10행에 200개, 390×844 화면에서는 40행에 800개가 표시됐습니다.</p>
                 <p>각 화살표의 중심에서 포인터까지의 가로·세로 거리를 구하고 atan2로 각도를 계산했습니다. 원본 화살표가 위를 향하므로 오른쪽을 기준으로 계산한 각도에 90도를 더했습니다.</p>
                 <p>Chrome과 WebKit에서 1280×800 화면의 중앙과 네 모서리 근처로 포인터를 옮겨 각 화살표의 회전 각도와 포인터 방향을 비교했습니다.</p>
+                <a class="github" href="https://github.com/betterthanhajin/arrow-ui/blob/8fb5b4273e684499061ca6f00d76c4fc32fa280e/components/ArrowMenu.tsx#L264-L271" target="_blank" rel="noopener noreferrer" aria-label="Arrow UI GitHub에서 화살표 회전 코드 보기, 새 창">GitHub에서 화살표 회전 코드 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               </details>
             </div>
           </article>

@@ -12,7 +12,7 @@ const projects = {
   garment: 'https://garment-cut.vercel.app/',
   sky: 'https://todays-sky-sage.vercel.app/',
   buddy: 'https://dear-buddy-two.vercel.app/',
-  rewind: 'https://github.com/betterthanhajin/rewind',
+  rewind: 'https://github.com/betterthanhajin/rewind/tree/e1e5d856bca0f802e752cad2cce7cc8bd07d7380#readme',
 };
 // Pin showcased versions when the default branch differs from the demo or preview.
 const sources = {
@@ -23,7 +23,16 @@ const sources = {
   buddy: 'https://github.com/betterthanhajin/dear-buddy',
   rewind: 'https://github.com/betterthanhajin/rewind/tree/e1e5d856bca0f802e752cad2cce7cc8bd07d7380',
 };
-const external = new Set([...Object.values(projects), ...Object.values(sources), 'https://github.com/betterthanhajin']);
+// Line numbers refer to the reviewed revision, even when the repository moves on.
+const examples = {
+  garment: 'https://github.com/betterthanhajin/garment-cut/blob/1c6d48e9026b6f7896b1c722329e21135a49096b/src/garment.js#L59-L76',
+  wavecard: 'https://github.com/betterthanhajin/exchange-business-card/blob/f18466389606e96ee33314544f75f2a87cdf94fa/tests/audio-loopback.test.ts#L149-L156',
+  rewind: 'https://github.com/betterthanhajin/rewind/blob/e1e5d856bca0f802e752cad2cce7cc8bd07d7380/tests/thread-navigation.mjs#L55-L82',
+  sky: 'https://github.com/betterthanhajin/todays-sky/blob/c0b40cb815db133f20e9cf854076fea8206f8e85/components/SkyShader.tsx#L82-L91',
+  buddy: 'https://github.com/betterthanhajin/dear-buddy/blob/fec0f829a50854008d4ef85668a3ea33eba0d2f5/components/TamagotchiDevice.tsx#L168',
+  'arrow-ui': 'https://github.com/betterthanhajin/arrow-ui/blob/8fb5b4273e684499061ca6f00d76c4fc32fa280e/components/ArrowMenu.tsx#L264-L271',
+};
+const external = new Set([...Object.values(projects), ...Object.values(sources), ...Object.values(examples), 'https://github.com/betterthanhajin']);
 const read = path => readFile(resolve(root, path), 'utf8');
 const page = await read('index.html');
 const plain = html => html.replace(/<[^>]*>/g, ' ').replaceAll('&nbsp;', ' ').replace(/\s+/g, ' ').trim();
@@ -136,16 +145,33 @@ for (const [id, url] of Object.entries(projects)) {
   });
 }
 
-test('only projects with public code have a separate, labelled GitHub link', () => {
+test('only projects with public code have a repository link in their metadata', () => {
   for (const [, id, card] of cards) {
-    const links = [...card.matchAll(/<a\b([^>]*class="github"[^>]*)>([\s\S]*?)<\/a>/g)];
+    const metadata = card.match(/<p class="project-meta">([\s\S]*?)<\/p>/)[1];
+    const links = [...metadata.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
     assert.equal(links.length, sources[id] ? 1 : 0, id);
     if (!sources[id]) continue;
     const [, attrs, label] = links[0];
     assert.equal(attrs.match(/href="([^"]+)"/)?.[1], sources[id], id);
-    assert.equal(plain(label), 'GitHub', id);
+    assert.equal(plain(label), id === 'rewind' ? '개발 버전 코드' : 'GitHub', id);
     assert.match(attrs, /aria-label="[^"]+ GitHub[^"]*새 창"/, id);
     assert.match(attrs, /target="_blank" rel="noopener noreferrer"/, id);
+  }
+});
+
+test('public technical notes link to the matching implementation or test in a new tab', () => {
+  for (const [, id, card] of cards) {
+    const note = card.match(/<details class="project-note">([\s\S]*?)<\/details>/)[1];
+    const links = [...note.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+    assert.equal(links.length, sources[id] ? 1 : 0, id);
+    if (!sources[id]) continue;
+    const [, attrs, content] = links[0];
+    assert.equal(attrs.match(/href="([^"]+)"/)?.[1], examples[id], id);
+    assert.match(attrs, /target="_blank" rel="noopener noreferrer"/, id);
+    const label = plain(content);
+    assert.match(label, /코드|테스트/, id);
+    const name = attrs.match(/aria-label="([^"]+)"/)?.[1];
+    assert.ok(name?.includes(label) && name.includes('새 창'), id);
   }
 });
 
@@ -211,7 +237,7 @@ test('each project has a distinct, initially collapsed technical note', () => {
 test('each project has just one card and no duplicate text link', () => {
   const links = [...section.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
   const expected = Object.values(projects).flatMap(url => [url, url]);
-  assert.deepEqual(links.sort(), [...expected, ...Object.values(sources)].sort());
+  assert.deepEqual(links.sort(), [...expected, ...Object.values(sources), ...Object.values(examples)].sort());
 });
 
 test('2026 résumé keeps the five positions, measurement context and separate studies', () => {
