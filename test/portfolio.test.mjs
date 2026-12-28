@@ -47,6 +47,24 @@ test('the introduction and current skills remain available without a script', ()
   assert.doesNotMatch(page, /<script[^>]+src="https?:|data-view=|user-scalable=no/i);
 });
 
+test('My Skills highlights six examples and keeps the other eight under more tools', () => {
+  const skills = page.match(/<section [^>]*id="skills"[^>]*>(.*?)<\/section>/s)[1];
+  const [main, more] = skills.split('<details class="more-tools">');
+  const keys = html => [...html.matchAll(/<button [^>]*data-skill="([^"]+)"[^>]*>([^<]+)<\/button>/g)]
+    .map(([, target, name]) => [name, target]);
+  assert.deepEqual(keys(main), [
+    ['React', 'saeum'], ['TypeScript', 'saeum'], ['Next.js', 'poul'],
+    ['AI / LLM', 'poul'], ['JavaScript', 'garment'], ['SQL', 'nara'],
+  ]);
+  assert.deepEqual(keys(more).map(([name]) => name).sort(),
+    ['Git', 'HTML5 / CSS3', 'Java', 'REST API', 'React Native', 'Three.js', 'Vue', 'WebGL']);
+  for (const [name, target] of keys(skills)) assert.ok(page.includes('id="' + target + '"'), name);
+  assert.equal((skills.match(/aria-pressed="true"/g) ?? []).length, 1);
+  const react = main.match(/data-note="([^"]+)"[^>]*aria-pressed="true">React<\/button>/);
+  assert.ok(react && main.includes('<p>' + react[1] + '</p>'));
+  assert.match(main, /id="skill-note"[^>]*>.*href="#saeum"/s);
+});
+
 test('the first screen introduces Hajin’s experience and specialties', () => {
   const hero = page.match(/<section class="intro"[\s\S]*?<\/section>/)[0];
   const intro = plain(hero);

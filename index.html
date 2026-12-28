@@ -72,32 +72,36 @@
                srcset="src/assets/miniatures/laptop-208.webp 208w, src/assets/miniatures/laptop-320.webp 320w, src/assets/miniatures/laptop.webp 408w"
                sizes="auto, (max-width: 500px) 24vw, (max-width: 760px) 120px, (max-width: 1346px) 15vw, 202px">
         </div>
-        <p class="bio">프론트엔드 개발자 <strong>이하진</strong>입니다. 챗봇을 만들고 관리하는 대시보드와 이미지 생성 도구를 개발했습니다. 화면이 느리면 브라우저부터 데이터베이스까지 구간별로 시간을 재고, 가장 오래 걸리는 부분부터 고칩니다.</p>
+        <p class="bio">프론트엔드 개발자 <strong>이하진</strong>입니다. React로 투자관리 화면을, Next.js로 챗봇 운영 대시보드를 만들었습니다. 화면이 느리면 렌더링과 데이터 조회에 걸리는 시간을 따로 재서 원인을 찾습니다.</p>
         <div class="skill-screen" id="skill-note" aria-live="polite" aria-atomic="true">
           <strong>React</strong>
-          <p>CJ 투자관리 화면에서 탭 상태와 공통 컴포넌트를 설계했습니다.</p>
+          <p>CJ 투자관리에서 조회 결과가 섞이지 않도록 탭마다 상태를 분리했습니다.</p>
           <a href="#saeum">새움소프트 보기</a>
         </div>
-        <p class="press-help">키를 누르면 어디에 썼는지 볼 수 있어요.</p>
-        <ul class="tech keyboard" aria-label="기술별 작업 보기">
-          <li><button type="button" data-skill="saeum" data-note="CJ 투자관리 화면에서 탭 상태와 공통 컴포넌트를 설계했습니다." data-place="새움소프트" aria-controls="skill-note" aria-pressed="true">React</button></li>
-          <li><button type="button" data-skill="saeum" data-note="API 응답과 화면에서 쓸 데이터의 타입을 나눠 관리했습니다." data-place="새움소프트" aria-controls="skill-note" aria-pressed="false">TypeScript</button></li>
-          <li><button type="button" data-skill="garment" data-note="옷 사진에서 윤곽과 소매를 찾고, 인물 사진 위에 상의를 맞춰 그렸습니다." data-place="Garment Cut" aria-controls="skill-note" aria-pressed="false">JavaScript</button></li>
-          <li><button type="button" data-skill="poul" data-note="챗봇 대시보드의 권한별 화면과 대화 이력 조회를 구현했습니다." data-place="피오유엘" aria-controls="skill-note" aria-pressed="false">Next.js</button></li>
-          <li><button type="button" data-skill="nara" data-note="화면 크기에 맞춰 메뉴와 레이아웃을 바꾸고, 대체 텍스트와 고대비 로고를 점검했습니다." data-place="나라원시스템" aria-controls="skill-note" aria-pressed="false">HTML5 / CSS</button></li>
-          <li><button type="button" data-skill="daedan" data-note="스마트공방의 입고·재고·출고 상태를 Vuex로 관리했습니다." data-place="대단" aria-controls="skill-note" aria-pressed="false">Vue</button></li>
-          <li><button type="button" data-skill="poul" data-note="모바일 기기에서 AI 모델을 구동하는 앱의 UI와 모델 캐싱을 개발했습니다." data-place="피오유엘" aria-controls="skill-note" aria-pressed="false">React Native</button></li>
-          <li><button type="button" data-skill="daedan" data-note="엑셀 파일을 여러 조각으로 나눠 읽고 업로드 검증을 비동기로 처리했습니다." data-place="대단" aria-controls="skill-note" aria-pressed="false">Java</button></li>
-          <li><button type="button" data-skill="nara" data-note="느린 구간을 직접 측정하고, 반복 조회를 사전 집계와 조인으로 바꿨습니다." data-place="나라원시스템" aria-controls="skill-note" aria-pressed="false">SQL</button></li>
-          <li><button type="button" data-skill="nara" data-note="보도자료와 첨부파일을 조회하는 API 두 개를 만들었습니다." data-place="나라원시스템" aria-controls="skill-note" aria-pressed="false">REST API</button></li>
-          <li><button type="button" data-skill="poul" data-note="로컬 언어 모델과 정규표현식을 함께 써서 문서의 민감정보를 가렸습니다." data-place="피오유엘" aria-controls="skill-note" aria-pressed="false">AI / LLM</button></li>
-          <li><button type="button" data-skill="kkukku" data-note="꾸꾸꾸에서 인형에 옷을 입히고 돌려 보는 3D 화면을 만들었습니다." data-place="꾸꾸꾸" aria-controls="skill-note" aria-pressed="false">Three.js</button></li>
-          <li><button type="button" data-skill="sky" data-note="시간에 맞춰 하늘과 구름, 해와 달의 움직임을 그렸습니다." data-place="Today’s Sky" aria-controls="skill-note" aria-pressed="false">WebGL</button></li>
-          <li><button type="button" data-skill="garment" data-note="옷 분석 코드를 독립된 모듈로 분리해 사용 예제와 테스트를 함께 공개했습니다." data-place="Garment Cut" aria-controls="skill-note" aria-pressed="false">Git</button></li>
+        <p class="press-help">기술을 선택하면 어디에 어떻게 썼는지 볼 수 있어요.</p>
+        <ul class="tech keyboard" aria-label="핵심 기술별 작업 보기">
+          <li><button type="button" data-skill="saeum" data-note="CJ 투자관리에서 조회 결과가 섞이지 않도록 탭마다 상태를 분리했습니다." data-place="새움소프트" aria-controls="skill-note" aria-pressed="true">React</button></li>
+          <li><button type="button" data-skill="saeum" data-note="API 응답 타입을 제네릭으로 정의하고 화면에서 쓰는 데이터 타입과 구분했습니다." data-place="새움소프트" aria-controls="skill-note" aria-pressed="false">TypeScript</button></li>
+          <li><button type="button" data-skill="poul" data-note="라미챗 운영자의 권한에 따라 관리 화면을 나누고, 대화 이력은 페이지별로 불러왔습니다." data-place="피오유엘" aria-controls="skill-note" aria-pressed="false">Next.js</button></li>
+          <li><button type="button" data-skill="poul" data-note="로컬 LLM과 정규표현식으로 엑셀의 민감정보를 가려 처리 시간을 수작업 대비 80% 줄였습니다." data-place="피오유엘" aria-controls="skill-note" aria-pressed="false">AI / LLM</button></li>
+          <li><button type="button" data-skill="garment" data-note="브라우저에서 옷 사진의 배경을 지우고 인물 사진에 상의를 합성했습니다." data-place="Garment Cut" aria-controls="skill-note" aria-pressed="false">JavaScript</button></li>
+          <li><button type="button" data-skill="nara" data-note="행마다 같은 계산을 반복하던 쿼리를 고쳐 데이터를 먼저 집계한 뒤 조인했습니다." data-place="나라원시스템" aria-controls="skill-note" aria-pressed="false">SQL</button></li>
         </ul>
         <details class="more-tools">
-          <summary>사용 기술 더 보기</summary>
-          <p>HTML5 · CSS3 · Tailwind CSS · jQuery · Redux · Valtio · Vuex · Expo · Node.js · ElysiaJS · Spring MVC · MyBatis · MySQL · PostgreSQL · Supabase · OpenAI API · Cloudflare · WebRTC · GitHub</p>
+          <summary>다른 기술과 활용 사례</summary>
+          <ul class="tech keyboard" aria-label="추가 기술별 작업 보기">
+            <li><button type="button" data-skill="poul" data-note="휴대폰에서 AI 모델을 실행하는 앱의 화면을 개발하고 모델 캐싱 작업에 참여했습니다." data-place="피오유엘" aria-controls="skill-note" aria-pressed="false">React Native</button></li>
+            <li><button type="button" data-skill="daedan" data-note="스마트공방의 입고·재고·출고 화면에서 Vuex로 상태 변경을 한곳에서 관리했습니다." data-place="대단" aria-controls="skill-note" aria-pressed="false">Vue</button></li>
+            <li><button type="button" data-skill="daedan" data-note="업로드한 엑셀 파일을 나눠 읽고 비동기로 검증해 화면이 멈추지 않도록 했습니다." data-place="대단" aria-controls="skill-note" aria-pressed="false">Java</button></li>
+            <li><button type="button" data-skill="nara" data-note="보도자료와 첨부파일을 각각 조회할 수 있도록 REST API 두 개를 개발했습니다." data-place="나라원시스템" aria-controls="skill-note" aria-pressed="false">REST API</button></li>
+            <li><button type="button" data-skill="nara" data-note="모바일 퀵메뉴를 만들고 고대비 로고와 대체 텍스트 등 접근성 문제를 고쳤습니다." data-place="나라원시스템" aria-controls="skill-note" aria-pressed="false">HTML5 / CSS3</button></li>
+            <li><button type="button" data-skill="kkukku" data-note="꾸꾸꾸에서 같은 재질의 소품을 묶어 여섯 방의 3D 메시를 2,100개에서 410개로 줄였습니다." data-place="꾸꾸꾸" aria-controls="skill-note" aria-pressed="false">Three.js</button></li>
+            <li><button type="button" data-skill="sky" data-note="휴대폰을 돌릴 때 하늘이 깜빡이지 않도록 그리기 직전에 캔버스 크기를 바꿨습니다." data-place="Today’s Sky" aria-controls="skill-note" aria-pressed="false">WebGL</button></li>
+            <li><button type="button" data-skill="garment" data-note="옷 분석 코드와 테스트를 Git으로 관리하고 사용 예제와 함께 GitHub에 공개했습니다." data-place="Garment Cut" aria-controls="skill-note" aria-pressed="false">Git</button></li>
+          </ul>
+          <p><strong>화면과 상태 관리</strong><br>Tailwind CSS · jQuery · Redux · Valtio · Vuex · Expo</p>
+          <p><strong>서버와 데이터</strong><br>Node.js · ElysiaJS · Spring MVC · MyBatis · MySQL · PostgreSQL · Supabase</p>
+          <p><strong>서비스 연동과 배포</strong><br>OpenAI API · WebRTC · Cloudflare · GitHub</p>
         </details>
       </div>
     </section>
