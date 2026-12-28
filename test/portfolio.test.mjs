@@ -51,7 +51,13 @@ test('the introduction, keywords and current skills remain available without a s
 test('the first screen introduces Hajin’s experience and specialties', () => {
   const intro = plain(page.match(/<section class="intro"[\s\S]*?<\/section>/)[0]);
   assert.match(intro, /Frontend Developer 5\+ Years/);
-  assert.match(intro, /AI 서비스를 만들고 웹 성능을 개선합니다/);
+  assert.match(intro, /시각디자인을 전공했고, AI 서비스를 만들며 웹 성능을 개선합니다/);
+});
+
+test('projects close the portfolio without a separate education section or menu link', () => {
+  const ids = [...page.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(ids, ['intro', 'skills', 'career', 'projects']);
+  assert.doesNotMatch(page, /education|학력과 교육|단국대학교|日本電子専門学校|JSL인재교육원|JLPT|TOEIC|2012\.03|2016\.02/i);
 });
 
 test('the first screen links each measured result to the matching career evidence', () => {
@@ -116,7 +122,7 @@ test('all local links exist, including exact filename case and anchors', async (
   }
 });
 
-const section = page.slice(page.indexOf('id="projects"'), page.indexOf('id="education"'));
+const section = page.match(/<section\b[^>]*id="projects"[^>]*>(.*?)<\/section>/s)[1];
 const cards = [...section.matchAll(/<article id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
 test('each project shows a scoped result before the expandable technical note', () => {
   const results = {
@@ -240,15 +246,12 @@ test('each project has just one card and no duplicate text link', () => {
   assert.deepEqual(links.sort(), [...expected, ...Object.values(sources), ...Object.values(examples)].sort());
 });
 
-test('2026 résumé keeps the five positions, measurement context and separate studies', () => {
+test('2026 résumé keeps the five positions and measurement context', () => {
   const career = page.slice(page.indexOf('id="career"'), page.indexOf('id="projects"'));
   assert.equal((career.match(/<details\b/g) ?? []).length, 5);
   const text = plain(career);
   for (const value of ['나라원시스템', '2026.08', '재직 중', '웹개발팀 대리', '5년 5개월', '로컬 개선본',
     '80.9%', '69.6%', '피오유엘', '새움소프트', '2022.10', '대단', '2022.09', 'ENITEC', '주임연구원']) assert.ok(text.includes(value), value);
-  for (const value of ['2012.03', '2016.02', '단국대학교', '日本電子専門学校', 'JSL인재교육원', 'JLPT', 'TOEIC']) {
-    assert.ok(page.includes(value), value);
-  }
   assert.doesNotMatch(page, /010[-\s]?\d{4}[-\s]?\d{4}|@(?:kakao|gmail)|\.pdf|1988/i);
 });
 
