@@ -190,8 +190,19 @@ test('the AI link leads with the measured masking workflow and keeps dashboard w
   assert.equal(items.length, 9);
   assert.match(items[0][1], /CGV AI 마스킹/);
   assert.match(items[0][2], /로컬 LLM.*정규표현식.*5MB 이상/);
-  const dashboard = items.find(([, title]) => title.includes('라미챗 운영 대시보드'));
-  assert.match(dashboard[2], /기획.*권한.*대화.*페이지/);
+  assert.match(items[1][1], /라미챗 운영 대시보드/);
+  assert.match(items[1][2], /기획.*개발.*권한.*대화.*페이지/);
+});
+
+test('CJ separates loading time from the tab state fix and shared UI work', () => {
+  const job = page.match(/<details id="saeum">(.*?)<\/details>/s)[1];
+  const [lead, cases] = job.split('<dl class="cases">');
+  assert.match(plain(lead), /5초에서 1\.5초.*1,000명.*탭.*컴포넌트.*React\.memo/);
+  const [tabs, shared] = [...cases.matchAll(/<dt>(.*?)<\/dt>\s*<dd>(.*?)<\/dd>/gs)]
+    .map(item => plain(item[0]));
+  assert.match(tabs, /탭.*다른 탭.*조회 결과.*선택 상태/);
+  assert.doesNotMatch(tabs, /70%|1\.5초/);
+  assert.match(shared, /공통.*20개.*모달.*테이블/);
 });
 
 test('Garment Cut explains the fitting demo before its origin in 꾸꾸꾸', () => {
@@ -270,6 +281,7 @@ test('career summaries show outcomes and keep measurement scopes distinct', () =
   assert.match(query, /4,286ms.*4,258ms.*99\.3%/);
   assert.doesNotMatch(query, /99\.3%\s*(단축|감소|개선)/);
   assert.match(summary('poul'), /마스킹 시간.*80% 단축/);
+  assert.match(summary('poul'), /수작업 대비/);
   assert.match(plain(job('poul')), /수작업 대비.*80%.*5MB 이상.*3초 이내/);
   assert.match(summary('saeum'), /로딩 시간 70% 단축/);
   assert.match(plain(job('saeum')), /CJ 투자관리.*5초에서 1\.5초로/);
