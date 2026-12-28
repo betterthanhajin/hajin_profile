@@ -37,11 +37,10 @@ const read = path => readFile(resolve(root, path), 'utf8');
 const page = await read('index.html');
 const plain = html => html.replace(/<[^>]*>/g, ' ').replaceAll('&nbsp;', ' ').replace(/\s+/g, ' ').trim();
 
-test('the introduction, keywords and current skills remain available without a script', () => {
+test('the introduction and current skills remain available without a script', () => {
   const text = plain(page);
   for (const name of [
     'LEE HA JIN',
-    '다양성', '열정', '창의성', '커뮤니케이션능력', '호기심', '문제해결능력',
     'React', 'TypeScript', 'JavaScript', 'Spring MVC', 'SQL', 'Three.js', 'WebGL',
   ]) assert.ok(text.includes(name), name);
   assert.match(page, /<h1[ >]/);
@@ -49,9 +48,11 @@ test('the introduction, keywords and current skills remain available without a s
 });
 
 test('the first screen introduces Hajin’s experience and specialties', () => {
-  const intro = plain(page.match(/<section class="intro"[\s\S]*?<\/section>/)[0]);
+  const hero = page.match(/<section class="intro"[\s\S]*?<\/section>/)[0];
+  const intro = plain(hero);
   assert.match(intro, /Frontend Developer 5\+ Years/);
   assert.match(intro, /시각디자인을 전공했고, AI 서비스를 만들며 웹 성능을 개선합니다/);
+  assert.doesNotMatch(hero, /소개 키워드|다양성|열정|창의성|커뮤니케이션능력|호기심|문제해결능력/);
 });
 
 test('projects close the portfolio without a separate education section or menu link', () => {

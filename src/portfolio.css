@@ -236,25 +236,6 @@ h1 span { display: block }
 .spark-gold { left: 9%; top: 25%; background: #ffb24f }
 .spark-lilac { right: 9%; top: 20% }
 .spark-small { width: 3%; top: 17%; right: 16% }
-.traits {
-  grid-column: 1 / -1;
-  grid-row: 6;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: clamp(20px, 3.5svh, 42px);
-}
-.traits li {
-  display: inline-flex;
-  align-items: center;
-  font: 600 15px/1.5 var(--sans);
-  color: #554170;
-  letter-spacing: -.04em;
-  padding: 9px 18px;
-  border-radius: 80px;
-  background: #fffdfbef;
-  box-shadow: 0 3px 0 #8660b31a, 0 6px 16px #7540b108;
-}
 
 /* Sections */
 .part { padding: clamp(64px, 7vw, 104px) 0 clamp(84px, 10vw, 140px); scroll-margin-top: -20px }
@@ -374,8 +355,6 @@ h3 { font: 710 clamp(22px, 2.25vw, 34px)/1.3 var(--sans); margin: 25px 0 10px; l
 
 @media (max-width: 1040px) {
   .wrap { width: 90vw }
-  .traits { gap: 8px }
-  .traits li { font-size: 14px; padding: 8px 14px }
 }
 @media (max-width: 760px) {
   :root { --bar: 70px }
@@ -400,8 +379,6 @@ h3 { font: 710 clamp(22px, 2.25vw, 34px)/1.3 var(--sans); margin: 25px 0 10px; l
   .cta { grid-column: 2; grid-row: 4; font-size: 16px; gap: 12px; padding: 12px 19px; min-height: 46px; margin: 0 0 4px; align-self: center; justify-self: end }
   .cta svg { width: 18px; height: 18px }
   .career-links { grid-column: 1/-1; justify-self: center; width: min(100%, 360px); margin-top: 16px; font-size: 15px }
-  .traits { margin-top: 16px; gap: 10px 7px; justify-content: center; justify-self: center; max-width: 398px }
-  .traits li { font-size: 13px; padding: 7px 13px }
   .part { padding: 40px 0 70px }
   .chapter { margin-bottom: 23px; gap: 4px }
   .chapter h2 { font-size: clamp(39px, 11.4vw, 65px); gap: 10px }
@@ -427,7 +404,6 @@ h3 { font: 710 clamp(22px, 2.25vw, 34px)/1.3 var(--sans); margin: 25px 0 10px; l
   .hero { padding: 12px 0 40px }
   .motto { font-size: 16px }
   .cta { font-size: 15px; gap: 7px; padding: 12px 14px }
-  .traits li { padding: 6px 10px; font-size: 12px }
   .chapter h2 { font-size: 36px; gap: 8px }
   .tech li { padding: .72em .77em }
 }
@@ -435,7 +411,6 @@ h3 { font: 710 clamp(22px, 2.25vw, 34px)/1.3 var(--sans); margin: 25px 0 10px; l
   /* Leave room for the three-line introduction and both career links. */
   .portrait { width: min(105%, 43svh, 100svh - 344px); min-width: 204px; margin-bottom: 14px }
   .career-links { margin-top: 10px }
-  .traits { margin-top: 21px }
   .hero { padding-top: 6px }
   h1 { margin-top: 12px }
 }
@@ -459,7 +434,6 @@ h3 { font: 710 clamp(22px, 2.25vw, 34px)/1.3 var(--sans); margin: 25px 0 10px; l
   .motto { grid-row: 3; align-self: center; font-size: clamp(16px, 2.8vw, 22px) }
   .cta { grid-column: 2; grid-row: 3; margin: 0 12px 0 0; align-self: center }
   .career-links { grid-row: 4; justify-self: start; width: min(96%, 380px); margin-top: 10px }
-  .traits { grid-row: 5 }
   @media (max-height: 340px) {
     .hero { padding-top: 0 }
     h1 { margin-block: 6px }
